@@ -8,8 +8,8 @@
 <style>
 /* ============================================================
    kernel.linkest.org — Linkest Foundation Projects Backup
-   视觉：Cloudreve 式浅蓝 / 淡黄 / 白 柔渐变
-         3DS 主菜单式自下而上漂浮的半透明小方块
+   Visual: Cloudreve-style soft gradient (light blue / cream yellow / white)
+           Semi-transparent 3DS menu blocks floating upward
    ============================================================ */
 
 :root {
@@ -465,7 +465,7 @@ html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
   </section>
 
   <footer>
-    <span data-i18n="footer_line">Linkest Foundation · a non-profit, non-entity collaborative open-source community foundation ·</span>
+    <span id="copyright">© <span id="copy-year">2026</span> Linkest Foundation and its affiliated organizations. All rights reserved.</span>
     <a href="https://linkest.org">linkest.org</a>
   </footer>
 
@@ -843,8 +843,8 @@ function setLanguage(langCode, updateUrl = true) {
   document.getElementById('lang-menu').classList.remove('show');
 
   // Re-render any already-loaded dynamic rows so their labels follow the language
-  if (window._lastStatus) renderTimeline(window._lastStatus);
-  else document.getElementById('stat-frequency').textContent = t('freq_daily');
+  renderTimelineFallback();
+  document.getElementById('stat-frequency').textContent = t('freq_daily');
 }
 
 function renderMenu(currentLang) {
@@ -960,7 +960,21 @@ async function loadStatus() {
     const data = await res.json();
     renderTimeline(data);
   } catch (err) {
+    window._statusError = true;
     tl.innerHTML = '<div class="empty">' + t('status_unavailable') + '</div>';
+  }
+}
+
+// Re-render the timeline after a language switch: real data if present,
+// otherwise the error empty state, so labels follow the active language.
+function renderTimelineFallback() {
+  const tl = document.getElementById('timeline');
+  if (window._lastStatus) {
+    renderTimeline(window._lastStatus);
+  } else if (window._statusError) {
+    tl.innerHTML = '<div class="empty">' + t('status_unavailable') + '</div>';
+  } else {
+    tl.innerHTML = '<div class="empty">' + t('loading') + '</div>';
   }
 }
 
@@ -1015,6 +1029,8 @@ async function download(versionId, repo) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Auto-update the copyright year to the current calendar year
+  document.getElementById('copy-year').textContent = new Date().getFullYear();
   const initialLang = initLanguage();
   setLanguage(initialLang, false);
   loadStatus();
