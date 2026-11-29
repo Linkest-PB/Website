@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- Favicon: Kernel disaster-recovery brand mark -->
-<link rel="icon" type="image/svg+xml" href="https://kernel.linkest.org/logo.svg">
 <title>kernel.linkest.org — Linkest Foundation™ Projects Backup</title>
 <meta name="description" content="Off-site disaster recovery mirror for every Linkest-FDT repository: code, Issues, PRs, Discussions, Releases and security advisories.">
 <style>
@@ -147,11 +145,14 @@ body {
 .brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .brand-mark {
-  height: 40px;
+  height: 48px;
+  width: 48px;
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
-.brand-mark .logo-svg { height: 40px; width: auto; display: block; }
+.brand-mark .logo-svg { height: 48px; width: 48px; display: block; }
 
 .lang-switcher { position: relative; display: inline-block; }
 
@@ -212,13 +213,13 @@ header.hero {
 }
 
 .logo-mark {
-  width: 360px; height: 120px;
+  width: 200px; height: 200px;
   margin: 0 auto 18px;
   display: grid;
   place-items: center;
   filter: drop-shadow(0 10px 24px rgba(1,122,255,.22));
 }
-.logo-mark .logo-svg { width: 360px; height: 120px; display: block; }
+.logo-mark .logo-svg { width: 200px; height: 200px; display: block; }
 
 h1 {
   font-size: 30px;
@@ -242,6 +243,50 @@ h1 {
   color: var(--brand-deep);
   font-size: 13px;
   font-weight: 600;
+}
+
+.hero-actions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hero-actions .btn { text-decoration: none; }
+
+/* Items the backup cannot capture — must be kept by the operator themselves */
+.cannot-list {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cannot-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: rgba(249, 185, 52, 0.08);
+  border: 1px solid rgba(249, 185, 52, 0.28);
+  border-radius: 14px;
+}
+.cannot-item .cannot-ico {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  margin-top: 1px;
+  color: #b7791f;
+}
+.cannot-item .cannot-body { flex: 1; }
+.cannot-item .cannot-title { font-weight: 700; font-size: 14px; color: var(--ink); }
+.cannot-item .cannot-desc { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.cannot-note {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .panel {
@@ -382,16 +427,16 @@ html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
     flex-wrap: nowrap;
   }
   .brand { font-size: 14px; gap: 8px; }
-  .brand-mark { height: 34px; flex-shrink: 0; }
-  .brand-mark .logo-svg { height: 34px; }
+  .brand-mark { height: 38px; width: 38px; flex-shrink: 0; }
+  .brand-mark .logo-svg { height: 38px; width: 38px; }
   .lang-btn { padding: 6px 9px; font-size: 12px; flex-shrink: 0; }
 
   header.hero { padding: 36px 0 24px; }
   .logo-mark {
-    width: 220px; height: 74px;
+    width: 150px; height: 150px;
     margin-bottom: 14px;
   }
-  .logo-mark .logo-svg { width: 220px; height: 74px; }
+  .logo-mark .logo-svg { width: 150px; height: 150px; }
   h1 { font-size: 24px; }
   .subtitle { font-size: 15px; }
 }
@@ -416,25 +461,8 @@ html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
 <header class="topbar">
   <a href="/" class="brand">
     <span class="brand-mark">
-      <!-- Kunpeng graphic (user-provided SVG, inline) -->
-      <svg viewBox="0 0 900 300" role="img" aria-label="Linkest Foundation" class="logo-svg">
-        <defs>
-          <linearGradient id="kunpengGradBY-top" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#017aff"/>
-            <stop offset="100%" stop-color="#ffcc00"/>
-          </linearGradient>
-          <mask id="linkCutout-top">
-            <rect width="100" height="100" fill="white" />
-            <rect x="25" y="48" width="38" height="14" rx="7" transform="rotate(35 44 55)" fill="none" stroke="black" stroke-width="7" />
-            <rect x="36" y="36" width="38" height="14" rx="7" transform="rotate(35 55 43)" fill="none" stroke="black" stroke-width="7" />
-            <circle cx="82" cy="35" r="3" fill="black" />
-          </mask>
-        </defs>
-        <g transform="translate(342, 30) scale(2.4)">
-          <path d="M 10,60 C 10,30 50,10 80,20 C 100,30 95,65 75,80 C 50,100 15,85 10,60 Z"
-                fill="url(#kunpengGradBY-top)" mask="url(#linkCutout-top)" />
-        </g>
-      </svg>
+      <!-- Kunpeng graphic: official three-path mark, same as the main site -->
+      <img src="logo.svg" alt="Linkest Foundation" class="logo-svg" />
     </span>
     <span class="brand-name" data-i18n="brand">Linkest Foundation™ · Backup</span>
   </a>
@@ -455,25 +483,8 @@ html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
 
   <header class="hero">
     <div class="logo-mark">
-      <!-- Kunpeng graphic (user-provided SVG, inline, hero) -->
-      <svg viewBox="0 0 900 300" role="img" aria-label="Linkest Foundation" class="logo-svg hero-logo">
-        <defs>
-          <linearGradient id="kunpengGradBY-hero" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#017aff"/>
-            <stop offset="100%" stop-color="#ffcc00"/>
-          </linearGradient>
-          <mask id="linkCutout-hero">
-            <rect width="100" height="100" fill="white" />
-            <rect x="25" y="48" width="38" height="14" rx="7" transform="rotate(35 44 55)" fill="none" stroke="black" stroke-width="7" />
-            <rect x="36" y="36" width="38" height="14" rx="7" transform="rotate(35 55 43)" fill="none" stroke="black" stroke-width="7" />
-            <circle cx="82" cy="35" r="3" fill="black" />
-          </mask>
-        </defs>
-        <g transform="translate(342, 30) scale(2.4)">
-          <path d="M 10,60 C 10,30 50,10 80,20 C 100,30 95,65 75,80 C 50,100 15,85 10,60 Z"
-                fill="url(#kunpengGradBY-hero)" mask="url(#linkCutout-hero)" />
-        </g>
-      </svg>
+      <!-- Kunpeng graphic (official three-path mark, hero) -->
+      <img src="logo.svg" alt="Linkest Foundation" class="logo-svg hero-logo" />
     </div>
     <h1 data-i18n="hero_title">Linkest Foundation™ Projects Backup</h1>
     <p class="subtitle" data-i18n="hero_subtitle">
@@ -482,6 +493,9 @@ html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
       Releases and security advisories from here.
     </p>
     <span class="badge" data-i18n="hero_badge">Disaster Recovery · Warm Standby</span>
+    <div class="hero-actions">
+      <a class="btn" href="https://dash.cloudflare.com" target="_blank" rel="noopener" data-i18n="open_console">Open Console</a>
+    </div>
   </header>
 
   <!-- Public overview (read-only public manifest, no private data) -->
@@ -502,6 +516,14 @@ html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
     <div class="timeline" id="timeline">
       <div class="empty" data-i18n="loading">Reading backup status…</div>
     </div>
+  </section>
+
+  <!-- Items the backup cannot capture; the operator must keep these themselves -->
+  <section class="panel">
+    <h2><span class="status-dot"></span><span data-i18n="cannot_title">Not Covered by Backup · Keep These Yourself</span></h2>
+    <p class="hint" data-i18n="cannot_intro">The platform does not expose these values, or they are shown only once at creation. The mirror cannot store them — keep your own secure copy.</p>
+    <div class="cannot-list" id="cannot-list"></div>
+    <p class="cannot-note" data-i18n="cannot_note">If any of the items above are lost, the disaster mirror cannot restore them. Rotate or reissue through the provider before they expire, and store them in your own password manager or sealed vault.</p>
   </section>
 
   <footer>
@@ -557,7 +579,20 @@ const i18n = {
     git_shallow_done: "Download complete (shallow snapshot)\nThis copy only contains the code from the backup day, with no Git history; you cannot roll back to older commits.",
     git_full_done: "Download complete (full history)\nThis copy contains the full Git history; you can roll back to any commit.",
     machine_trans_notice: "",
-    freq_daily: "Daily"
+    freq_daily: "Daily",
+    open_console: "Open Console",
+    cannot_title: "Not Covered by Backup · Keep These Yourself",
+    cannot_intro: "The platform does not expose these values, or they are shown only once at creation. The mirror cannot store them — keep your own secure copy.",
+    cannot_note: "If any of the items above are lost, the disaster mirror cannot restore them. Rotate or reissue through the provider before they expire, and store them in your password manager or sealed vault.",
+    cannot_items: [
+      { title: "Secret plaintext values", desc: "Repository, organization and environment Secrets are only readable by name; their actual values are never returned by the API." },
+      { title: "Webhook signing secrets", desc: "The secret used to sign incoming webhook payloads is shown once at creation and cannot be read back." },
+      { title: "Deploy key private keys", desc: "Only the public key is backed up; the private key half of a deploy key never leaves your account." },
+      { title: "OAuth App / GitHub App credentials", desc: "Client secrets, app private keys and webhook secrets are displayed only once when created and cannot be re-read." },
+      { title: "Billing, usage and paid quota", desc: "Payment plans, usage limits and billing records are not part of the repository mirror." },
+      { title: "Already deleted data", desc: "Deleted Issues, PRs, comments and release assets are gone from the source and cannot be recovered from here." },
+      { title: "Enterprise SAML SSO / SCIM", desc: "Enterprise identity configuration (SAML SSO, SCIM provisioning) is outside the repository backup." }
+    ]
   },
   'zh-CN': {
     brand: "Linkest Foundation™ · 灾备",
@@ -579,7 +614,20 @@ const i18n = {
     git_shallow_done: "下载完成（浅快照 shallow）\n这份只含备份当天代码，不含 Git 历史，无法回滚到旧 commit。",
     git_full_done: "下载完成（全量历史 full）\n这份含完整 Git 历史，可回滚到任意 commit。",
     machine_trans_notice: "",
-    freq_daily: "每日"
+    freq_daily: "每日",
+    open_console: "前往控制台",
+    cannot_title: "无法自动备份 · 请自行妥善保管",
+    cannot_intro: "平台不提供这些值的读取接口，或它们只在创建时显示一次。灾备镜像无法保存，请你自己安全留存。",
+    cannot_note: "以上任何一项一旦丢失，灾备镜像都无法恢复。请在过期前通过提供方轮换或重新签发，并存进你自己的密码管理器或密封保险库。",
+    cannot_items: [
+      { title: "Secret 明文值", desc: "仓库、组织与环境 Secrets 只能读到名字，真实值 API 从不返回。" },
+      { title: "Webhook 签名密钥", desc: "用于签名 Webhook 负载的 secret 仅在创建时显示一次，之后无法回读。" },
+      { title: "部署密钥私钥", desc: "只备份公钥；部署密钥的私钥那一半从不离开你的账号。" },
+      { title: "OAuth App / GitHub App 凭据", desc: "client secret、App 私钥、Webhook secret 只在创建时显示一次，无法再次读取。" },
+      { title: "账单、用量与付费额度", desc: "付费套餐、用量限额与账单记录不属于仓库镜像范围。" },
+      { title: "已删除的数据", desc: "已删除的 Issue、PR、评论与 Release 资产在源端已消失，此处无法恢复。" },
+      { title: "企业 SAML SSO / SCIM", desc: "企业身份配置（SAML SSO、SCIM 自动开通）不在仓库备份之内。" }
+    ]
   },
   'zh-TW': {
     brand: "Linkest Foundation™ · 災備",
@@ -601,7 +649,20 @@ const i18n = {
     git_shallow_done: "下載完成（淺快照 shallow）\n這份只含備份當天程式碼，不含 Git 歷史，無法回滾到舊 commit。",
     git_full_done: "下載完成（全量歷史 full）\n這份含完整 Git 歷史，可回滾到任意 commit。",
     machine_trans_notice: "",
-    freq_daily: "每日"
+    freq_daily: "每日",
+    open_console: "前往主控台",
+    cannot_title: "無法自動備份 · 請自行妥善保管",
+    cannot_intro: "平台不提供這些值的讀取介面，或它們只在建立時顯示一次。災備鏡像無法保存，請你自己安全留存。",
+    cannot_note: "以上任何一項一旦遺失，災備鏡像都無法恢復。請在過期前透過提供方輪換或重新簽發，並存進你自己的密碼管理器或密封保險庫。",
+    cannot_items: [
+      { title: "Secret 明文值", desc: "倉庫、組織與環境 Secrets 只能讀到名字，真實值 API 從不返回。" },
+      { title: "Webhook 簽章金鑰", desc: "用於簽章 Webhook 負載的 secret 僅在建立時顯示一次，之後無法回讀。" },
+      { title: "部署金鑰私鑰", desc: "只備份公鑰；部署金鑰的私鑰那一半從不離開你的帳號。" },
+      { title: "OAuth App / GitHub App 憑證", desc: "client secret、App 私鑰、Webhook secret 只在建立時顯示一次，無法再次讀取。" },
+      { title: "帳單、用量與付費額度", desc: "付費方案、用量限額與帳單記錄不屬於倉庫鏡像範圍。" },
+      { title: "已刪除的資料", desc: "已刪除的 Issue、PR、留言與 Release 資產在源端已消失，此處無法恢復。" },
+      { title: "企業 SAML SSO / SCIM", desc: "企業身分設定（SAML SSO、SCIM 自動開通）不在倉庫備份之內。" }
+    ]
   },
   'ja-JP': {
     brand: "Linkest Foundation™ · バックアップ",
@@ -623,7 +684,20 @@ const i18n = {
     git_shallow_done: "ダウンロード完了（浅いスナップショット shallow）\nこのコピーはバックアップ当日のコードのみで、Git 履歴を含まず、過去のコミットへ巻き戻せません。",
     git_full_done: "ダウンロード完了（全履歴 full）\nこのコピーは完全な Git 履歴を含み、任意のコミットへ巻き戻せます。",
     machine_trans_notice: "* 一部の言語は機械翻訳によって提供されています。コミュニティによる修正を歓迎します。",
-    freq_daily: "毎日"
+    freq_daily: "毎日",
+    open_console: "コンソールを開く",
+    cannot_title: "バックアップ対象外 · 各自で保管してください",
+    cannot_intro: "これらの値はプラットフォームが読み取りを許可していないか、作成時に一度だけ表示されます。ミラーには保存できないため、安全に各自で保管してください。",
+    cannot_note: "上記のいずれかを失うと、災害ミラーからは復元できません。期限前に提供元でローテーションまたは再発行し、各自のパスワードマネージャーや封印された保管庫に保存してください。",
+    cannot_items: [
+      { title: "Secret の平文値", desc: "リポジトリ・組織・環境の Secret は名前のみ読み取れ、実際の値は API が一切返しません。" },
+      { title: "Webhook 署名シークレット", desc: "Webhook ペイロードを署名する secret は作成時に一度だけ表示され、後から読み戻せません。" },
+      { title: "デプロイキーの秘密鍵", desc: "公開鍵のみをバックアップします。デプロイキーの秘密鍵側はアカウントから出ません。" },
+      { title: "OAuth App / GitHub App の認証情報", desc: "client secret、App の秘密鍵、Webhook secret は作成時に一度だけ表示され、再読み取りできません。" },
+      { title: "請求・使用量・有料枠", desc: "プラン、使用制限、請求記録はリポジトリミラーの対象外です。" },
+      { title: "既に削除されたデータ", desc: "削除済みの Issue、PR、コメント、Release アセットは元から消えており、ここから復元できません。" },
+      { title: "エンタープライズ SAML SSO / SCIM", desc: "エンタープライズ ID 設定（SAML SSO、SCIM プロビジョニング）はリポジトリバックアップの対象外です。" }
+    ]
   },
   'ru-RU': {
     brand: "Linkest Foundation™ · Резерв",
@@ -645,7 +719,20 @@ const i18n = {
     git_shallow_done: "Скачивание завершено (мелкий снимок)\nЭта копия содержит только код за день резервной копии, без истории Git; откат к старым коммитам невозможен.",
     git_full_done: "Скачивание завершено (полная история)\nЭта копия содержит полную историю Git; можно откатиться к любому коммиту.",
     machine_trans_notice: "* Некоторые языки предоставлены машинным переводом. Мы приветствуем исправления от сообщества.",
-    freq_daily: "Ежедневно"
+    freq_daily: "Ежедневно",
+    open_console: "Открыть консоль",
+    cannot_title: "Не входит в резервную копию · храните сами",
+    cannot_intro: "Платформа не отдаёт эти значения или показывает их только один раз при создании. Зеркало не может их сохранить — храните собственную защищённую копию.",
+    cannot_note: "Если что-то из перечисленного потеряно, зеркало не восстановит это. Ротируйте или перевыпускайте через провайдера до истечения срока и храните в своём менеджере паролей или запечатанном хранилище.",
+    cannot_items: [
+      { title: "Открытые значения Secret", desc: "Секреты репозитория, организации и окружения читаются только по имени; реальные значения API никогда не возвращает." },
+      { title: "Секрет подписи вебхуков", desc: "Секрет для подписи полезной нагрузки вебхука показывается один раз при создании и не читается повторно." },
+      { title: "Закрытый ключ деплой-ключа", desc: "Резервно копируется только открытый ключ; закрытая половина деплой-ключа не покидает ваш аккаунт." },
+      { title: "Учётные данные OAuth / GitHub App", desc: "client secret, закрытый ключ приложения и секрет вебхука показываются только при создании и не читаются повторно." },
+      { title: "Биллинг, расход и платная квота", desc: "Тарифы, лимиты и счета не входят в зеркало репозитория." },
+      { title: "Уже удалённые данные", desc: "Удалённые Issues, PR, комментарии и ассеты Releases исчезли из источника и не восстанавливаются отсюда." },
+      { title: "Корпоративный SAML SSO / SCIM", desc: "Корпоративная идентификация (SAML SSO, SCIM) вне резервной копии репозитория." }
+    ]
   },
   'de-DE': {
     brand: "Linkest Foundation™ · Backup",
@@ -667,7 +754,20 @@ const i18n = {
     git_shallow_done: "Download abgeschlossen (flacher Schnappschuss)\nDiese Kopie enthält nur den Code des Backup-Tags, keine Git-Historie; ein Rollback auf ältere Commits ist nicht möglich.",
     git_full_done: "Download abgeschlossen (vollständige Historie)\nDiese Kopie enthält die vollständige Git-Historie; Sie können zu jedem Commit zurückkehren.",
     machine_trans_notice: "* Einige Sprachen werden maschinell übersetzt. Korrekturen aus der Community sind willkommen.",
-    freq_daily: "Täglich"
+    freq_daily: "Täglich",
+    open_console: "Konsole öffnen",
+    cannot_title: "Nicht im Backup · selbst aufbewahren",
+    cannot_intro: "Die Plattform gibt diese Werte nicht preis oder zeigt sie nur einmal bei der Erstellung. Das Mirror kann sie nicht speichern — bewahren Sie eine eigene sichere Kopie auf.",
+    cannot_note: "Wenn eines der oben genannten Elemente verloren geht, kann das Disaster-Mirror es nicht wiederherstellen. Rotieren oder erneuern Sie es vor Ablauf über den Anbieter und speichern Sie es in Ihrem Passwort-Manager oder verschlossenen Tresor.",
+    cannot_items: [
+      { title: "Secret-Klartextwerte", desc: "Repository-, Organisations- und Umgebungs-Secrets sind nur per Namen lesbar; echte Werte gibt die API nie zurück." },
+      { title: "Webhook-Signing-Secret", desc: "Das Secret zum Signieren von Webhook-Payloads wird nur einmal bei der Erstellung angezeigt und ist nicht wieder lesbar." },
+      { title: "Privater Schlüssel des Deploy-Keys", desc: "Es wird nur der öffentliche Schlüssel gesichert; die private Hälfte verlässt nie Ihr Konto." },
+      { title: "OAuth App / GitHub App-Anmeldedaten", desc: "Client-Secret, App-Privatschlüssel und Webhook-Secret werden nur bei der Erstellung gezeigt und nicht erneut gelesen." },
+      { title: "Abrechnung, Nutzung und bezahltes Kontingent", desc: "Tarife, Nutzungslimits und Rechnungen sind nicht Teil des Repository-Mirrors." },
+      { title: "Bereits gelöschte Daten", desc: "Gelöschte Issues, PRs, Kommentare und Release-Assets sind in der Quelle verschwunden und lassen sich hier nicht wiederherstellen." },
+      { title: "Enterprise SAML SSO / SCIM", desc: "Unternehmens-Identitätskonfiguration (SAML SSO, SCIM) liegt außerhalb des Repository-Backups." }
+    ]
   },
   'fr-FR': {
     brand: "Linkest Foundation™ · Sauvegarde",
@@ -689,7 +789,20 @@ const i18n = {
     git_shallow_done: "Téléchargement terminé (instantané superficiel)\nCette copie ne contient que le code du jour de la sauvegarde, sans historique Git ; impossible de revenir à d'anciens commits.",
     git_full_done: "Téléchargement terminé (historique complet)\nCette copie contient l'historique Git complet ; vous pouvez revenir à n'importe quel commit.",
     machine_trans_notice: "* Certaines langues sont traduites automatiquement. Les corrections de la communauté sont les bienvenues.",
-    freq_daily: "Quotidien"
+    freq_daily: "Quotidien",
+    open_console: "Ouvrir la console",
+    cannot_title: "Non sauvegardé · à conserver vous-même",
+    cannot_intro: "La plateforme n'expose pas ces valeurs, ou elles ne sont affichées qu'une seule fois à la création. Le miroir ne peut pas les stocker — gardez votre propre copie sécurisée.",
+    cannot_note: "Si l'un des éléments ci-dessus est perdu, le miroir de reprise ne pourra pas le restaurer. Faites tourner ou renouvelez-le via le fournisseur avant expiration, et stockez-le dans votre gestionnaire de mots de passe ou un coffre scellé.",
+    cannot_items: [
+      { title: "Valeurs en clair des Secrets", desc: "Les Secrets de dépôt, d'organisation et d'environnement ne sont lisibles que par leur nom ; l'API ne renvoie jamais les valeurs réelles." },
+      { title: "Secret de signature Webhook", desc: "Le secret signant les charges Webhook n'est affiché qu'une fois à la création et ne peut pas être relu." },
+      { title: "Clé privée de déploiement", desc: "Seule la clé publique est sauvegardée ; la moitié privée de la clé de déploiement ne quitte jamais votre compte." },
+      { title: "Identifiants OAuth App / GitHub App", desc: "Client secret, clé privée d'application et secret Webhook ne sont affichés qu'à la création et ne se relisent pas." },
+      { title: "Facturation, usage et quota payant", desc: "Forfaits, limites d'usage et factures ne font pas partie du miroir de dépôt." },
+      { title: "Données déjà supprimées", desc: "Issues, PR, commentaires et assets Release supprimés ont disparu de la source et ne sont pas récupérables ici." },
+      { title: "SAML SSO / SCIM d'entreprise", desc: "La configuration d'identité d'entreprise (SAML SSO, SCIM) est hors du backup de dépôt." }
+    ]
   },
   'es-ES': {
     brand: "Linkest Foundation™ · Copia",
@@ -711,7 +824,20 @@ const i18n = {
     git_shallow_done: "Descarga completada (instantánea superficial)\nEsta copia solo contiene el código del día de la copia, sin historial Git; no se puede revertir a commits antiguos.",
     git_full_done: "Descarga completada (historial completo)\nEsta copia contiene el historial Git completo; puedes revertir a cualquier commit.",
     machine_trans_notice: "* Algunos idiomas están traducidos automáticamente. Se agradecen las correcciones de la comunidad.",
-    freq_daily: "Diario"
+    freq_daily: "Diario",
+    open_console: "Abrir consola",
+    cannot_title: "No está en la copia · guárdelo tú mismo",
+    cannot_intro: "La plataforma no expone estos valores, o solo se muestran una vez al crearlos. El espejo no puede guardarlos: mantén tu propia copia segura.",
+    cannot_note: "Si se pierde alguno de los elementos anteriores, el espejo de recuperación no podrá restaurarlo. Rótalo o expídelo de nuevo mediante el proveedor antes de que caduque, y guárdalo en tu gestor de contraseñas o caja sellada.",
+    cannot_items: [
+      { title: "Valores en claro de los Secret", desc: "Los Secrets de repositorio, organización y entorno solo se leen por nombre; la API nunca devuelve los valores reales." },
+      { title: "Secreto de firma de Webhook", desc: "El secreto que firma las cargas de Webhook se muestra una sola vez al crearse y no se puede volver a leer." },
+      { title: "Clave privada de despliegue", desc: "Solo se respalda la clave pública; la mitad privada de la clave de despliegue nunca sale de tu cuenta." },
+      { title: "Credenciales OAuth App / GitHub App", desc: "Client secret, clave privada de la app y secreto Webhook solo se muestran al crearse y no se vuelven a leer." },
+      { title: "Facturación, uso y cuota de pago", desc: "Planes, límites de uso y facturas no forman parte del espejo del repositorio." },
+      { title: "Datos ya eliminados", desc: "Issues, PR, comentarios y assets de Release eliminados ya desaparecieron del origen y no se recuperan aquí." },
+      { title: "SAML SSO / SCIM empresarial", desc: "La configuración de identidad empresarial (SAML SSO, SCIM) está fuera del backup del repositorio." }
+    ]
   },
   'pt-BR': {
     brand: "Linkest Foundation™ · Backup",
@@ -733,7 +859,20 @@ const i18n = {
     git_shallow_done: "Download concluído (instantâneo raso)\nEsta cópia contém apenas o código do dia do backup, sem histórico Git; não é possível reverter para commits antigos.",
     git_full_done: "Download concluído (histórico completo)\nEsta cópia contém o histórico Git completo; você pode reverter para qualquer commit.",
     machine_trans_notice: "* Alguns idiomas são traduzidos automaticamente. Correções da comunidade são bem-vindas.",
-    freq_daily: "Diário"
+    freq_daily: "Diário",
+    open_console: "Abrir console",
+    cannot_title: "Não está no backup · guarde você mesmo",
+    cannot_intro: "A plataforma não expõe esses valores, ou eles são mostrados apenas uma vez na criação. O espelho não pode armazená-los — mantenha sua própria cópia segura.",
+    cannot_note: "Se qualquer item acima for perdido, o espelho de desastre não poderá restaurá-lo. Gire ou reemita pelo provedor antes de expirar e armazene no seu gerenciador de senhas ou cofre selado.",
+    cannot_items: [
+      { title: "Valores em claro dos Secrets", desc: "Os Secrets de repositório, organização e ambiente só são lidos pelo nome; a API nunca retorna os valores reais." },
+      { title: "Segredo de assinatura de Webhook", desc: "O segredo que assina as cargas do Webhook é mostrado uma única vez na criação e não pode ser relido." },
+      { title: "Chave privada de deploy", desc: "Apenas a chave pública é salva; a metade privada da chave de deploy nunca sai da sua conta." },
+      { title: "Credenciais OAuth App / GitHub App", desc: "Client secret, chave privada do app e segredo Webhook só são exibidos na criação e não são relidos." },
+      { title: "Faturamento, uso e cota paga", desc: "Planos, limites de uso e faturas não fazem parte do espelho do repositório." },
+      { title: "Dados já excluídos", desc: "Issues, PRs, comentários e assets de Release excluídos sumiram da origem e não são recuperáveis aqui." },
+      { title: "SAML SSO / SCIM corporativo", desc: "A configuração de identidade corporativa (SAML SSO, SCIM) está fora do backup do repositório." }
+    ]
   },
   'it-IT': {
     brand: "Linkest Foundation™ · Backup",
@@ -755,7 +894,20 @@ const i18n = {
     git_shallow_done: "Download completato (snapshot superficiale)\nQuesta copia contiene solo il codice del giorno del backup, senza cronologia Git; non è possibile tornare a commit precedenti.",
     git_full_done: "Download completato (cronologia completa)\nQuesta copia contiene la cronologia Git completa; puoi tornare a qualsiasi commit.",
     machine_trans_notice: "* Alcune lingue sono tradotte automaticamente. Le correzioni della community sono benvenute.",
-    freq_daily: "Giornaliero"
+    freq_daily: "Giornaliero",
+    open_console: "Apri console",
+    cannot_title: "Non nel backup · conservalo tu stesso",
+    cannot_intro: "La piattaforma non espone questi valori, oppure vengono mostrati una sola volta alla creazione. Il mirror non può archiviarli: mantieni una tua copia sicura.",
+    cannot_note: "Se uno degli elementi sopra va perso, il mirror di disaster recovery non può ripristinarlo. Ruota o riemettilo tramite il fornitore prima della scadenza e conservalo nel tuo gestore password o cassaforte sigillata.",
+    cannot_items: [
+      { title: "Valori in chiaro dei Secret", desc: "I Secret di repository, organizzazione e ambiente sono leggibili solo per nome; l'API non restituisce mai i valori reali." },
+      { title: "Secret di firma Webhook", desc: "Il secret che firma i payload Webhook viene mostrato una sola volta alla creazione e non si può rileggere." },
+      { title: "Chiave privata di deploy", desc: "Viene salvata solo la chiave pubblica; la metà privata della chiave di deploy non lascia mai il tuo account." },
+      { title: "Credenziali OAuth App / GitHub App", desc: "Client secret, chiave privata dell'app e secret Webhook vengono mostrati solo alla creazione e non si rileggono." },
+      { title: "Fatturazione, utilizzo e quota a pagamento", desc: "Piani, limiti di utilizzo e fatture non fanno parte del mirror del repository." },
+      { title: "Dati già eliminati", desc: "Issue, PR, commenti e asset Release eliminati sono scomparsi dalla fonte e non sono recuperabili qui." },
+      { title: "SAML SSO / SCIM aziendale", desc: "La configurazione dell'identità aziendale (SAML SSO, SCIM) è fuori dal backup del repository." }
+    ]
   },
   'ko-KR': {
     brand: "Linkest Foundation™ · 백업",
@@ -777,7 +929,20 @@ const i18n = {
     git_shallow_done: "다운로드 완료(단일 스냅샷)\n이 사본은 백업 당일 코드만 포함하며 Git 기록이 없어 이전 커밋으로 되돌릴 수 없습니다.",
     git_full_done: "다운로드 완료(전체 기록)\n이 사본은 전체 Git 기록을 포함하며 어떤 커밋으로도 되돌릴 수 있습니다.",
     machine_trans_notice: "* 일부 언어는 기계 번역으로 제공됩니다. 커뮤니티의 수정을 환영합니다.",
-    freq_daily: "매일"
+    freq_daily: "매일",
+    open_console: "콘솔 열기",
+    cannot_title: "백업 대상 아님 · 직접 보관하세요",
+    cannot_intro: "플랫폼이 이 값을 노출하지 않거나 생성 시 한 번만 보여줍니다. 미러가 저장할 수 없으므로 직접 안전한 사본을 보관하세요.",
+    cannot_note: "위 항목 중 하나라도 잃으면 재해 미러로 복구할 수 없습니다. 만료 전에 제공자를 통해 순환 또는 재발급하고 비밀번호 관리자나 봉인 금고에 보관하세요.",
+    cannot_items: [
+      { title: "Secret 평문 값", desc: "저장소·조직·환경 Secret은 이름만 읽을 수 있으며 실제 값은 API가 절대 반환하지 않습니다." },
+      { title: "Webhook 서명 시크릿", desc: "Webhook 페이로드에 서명하는 시크릿은 생성 시 한 번만 표시되며 다시 읽을 수 없습니다." },
+      { title: "배포 키 개인키", desc: "공개키만 백업됩니다. 배포 키의 개인키 절반은 계정을 떠나지 않습니다." },
+      { title: "OAuth App / GitHub App 자격 증명", desc: "client secret, 앱 개인키, Webhook secret은 생성 시 한 번만 표시되며 다시 읽을 수 없습니다." },
+      { title: "결제·사용량·유료 할당량", desc: "요금제, 사용 한도, 청구 기록은 저장소 미러에 포함되지 않습니다." },
+      { title: "이미 삭제된 데이터", desc: "삭제된 Issue, PR, 댓글, Release 에셋은 원본에서 사라졌으며 여기서 복구할 수 없습니다." },
+      { title: "기업 SAML SSO / SCIM", desc: "기업 ID 구성(SAML SSO, SCIM 프로비저닝)은 저장소 백업 대상 밖입니다." }
+    ]
   },
   'pl-PL': {
     brand: "Linkest Foundation™ · Kopia",
@@ -799,7 +964,20 @@ const i18n = {
     git_shallow_done: "Pobieranie zakończone (płytka migawka)\nTa kopia zawiera tylko kod z dnia backupu, bez historii Git; nie można cofnąć do starszych commitów.",
     git_full_done: "Pobieranie zakończone (pełna historia)\nTa kopia zawiera pełną historię Git; możesz wrócić do dowolnego commita.",
     machine_trans_notice: "* Niektóre języki są tłumaczone maszynowo. Poprawki społeczności są mile widziane.",
-    freq_daily: "Codziennie"
+    freq_daily: "Codziennie",
+    open_console: "Otwórz konsolę",
+    cannot_title: "Poza kopią · przechowaj sam",
+    cannot_intro: "Platforma nie udostępnia tych wartości albo pokazuje je tylko raz przy tworzeniu. Lustro nie może ich zapisać — zachowaj własną bezpieczną kopię.",
+    cannot_note: "Jeśli któraś z powyższych rzeczy zginie, lustro odzyskiwania nie odtworzy jej. Obróć lub wystaw ponownie u dostawcy przed wygaśnięciem i przechowaj w menedżerze haseł lub zapieczętowanej sejfie.",
+    cannot_items: [
+      { title: "Jawne wartości Secret", desc: "Secrety repozytorium, organizacji i środowiska czyta się tylko po nazwie; API nigdy nie zwraca rzeczywistych wartości." },
+      { title: "Sekret podpisu Webhook", desc: "Sekret podpisujący ładunki Webhook jest pokazywany raz przy tworzeniu i nie można go odczytać ponownie." },
+      { title: "Klucz prywatny klucza wdrożeniowego", desc: "Zapisany jest tylko klucz publiczny; prywatna połowa klucza wdrożeniowego nigdy nie opuszcza konta." },
+      { title: "Dane OAuth App / GitHub App", desc: "Client secret, klucz prywatny aplikacji i sekret Webhook są pokazane tylko przy tworzeniu i nie da się ich odczytać ponownie." },
+      { title: "Rozliczenia, użycie i płatny limit", desc: "Plany, limity użycia i faktury nie są częścią lustra repozytorium." },
+      { title: "Już usunięte dane", desc: "Usunięte Issues, PR, komentarze i zasoby Release zniknęły ze źródła i nie da się ich tu odzyskać." },
+      { title: "Enterprise SAML SSO / SCIM", desc: "Konfiguracja tożsamości firmowej (SAML SSO, SCIM) jest poza kopią repozytorium." }
+    ]
   },
   'ar-SA': {
     brand: "Linkest Foundation™ · النسخ الاحتياطي",
@@ -821,7 +999,20 @@ const i18n = {
     git_shallow_done: "اكتمل التنزيل (لقطة سطحية)\nتحتوي هذه النسخة على كود يوم النسخ الاحتياطي فقط دون سجل Git؛ لا يمكن التراجع إلى commits أقدم.",
     git_full_done: "اكتمل التنزيل (السجل الكامل)\nتحتوي هذه النسخة على سجل Git الكامل؛ يمكنك التراجع إلى أي commit.",
     machine_trans_notice: "* بعض اللغات مترجمة آلياً. نرحب بتصحيحات المجتمع.",
-    freq_daily: "يوميًا"
+    freq_daily: "يوميًا",
+    open_console: "فتح وحدة التحكم",
+    cannot_title: "غير مشمول بالنسخ · احتفظ به بنفسك",
+    cannot_intro: "لا تكشف المنصة عن هذه القيم، أو تُعرض مرة واحدة فقط عند الإنشاء. لا يمكن للمرآة تخزينها — احتفظ بنسخة آمنة خاصة بك.",
+    cannot_note: "إذا فُقد أي مما سبق، لا يستطيع مرآة التعافي استعادته. قم بالتدوير أو إعادة الإصدار عبر المزود قبل الانتهاء، وخزّنه في مدير كلمات المرور أو خزنة مختومة.",
+    cannot_items: [
+      { title: "قيم Secret بالنص الصريح", desc: "لا يمكن قراءة أسرار المستودع والمنظمة والبيئة إلا بالاسم؛ لا تُرجع واجهة API القيم الحقيقية أبدًا." },
+      { title: "سر توقيع Webhook", desc: "السر الذي يوقّع حمولات Webhook يُعرض مرة واحدة فقط عند الإنشاء ولا يمكن إعادة قراءته." },
+      { title: "المفتاح الخاص لمفتاح النشر", desc: "يُنسخ المفتاح العام فقط؛ النصف الخاص من مفتاح النشر لا يغادر حسابك أبدًا." },
+      { title: "بيانات OAuth App / GitHub App", desc: "client secret والمفتاح الخاص للتطبيق وسر Webhook تُعرض فقط عند الإنشاء ولا تُعاد قراءتها." },
+      { title: "الفوترة والاستخدام والحصة المدفوعة", desc: "الخطط وحدود الاستخدام والفواتير ليست جزءًا من مرآة المستودع." },
+      { title: "البيانات المحذوفة بالفعل", desc: "Issues وPR والتعليقات وأصول Release المحذوفة اختفت من المصدر ولا يمكن استعادتها هنا." },
+      { title: "SAML SSO / SCIM للمؤسسة", desc: "إدارة هوية المؤسسة (SAML SSO وSCIM) خارج نطاق نسخة المستودع." }
+    ]
   }
 };
 
@@ -884,6 +1075,7 @@ function setLanguage(langCode, updateUrl = true) {
 
   // Re-render any already-loaded dynamic rows so their labels follow the language
   renderTimelineFallback();
+  renderCannotList();
   document.getElementById('stat-frequency').textContent = t('freq_daily');
 }
 
@@ -1003,6 +1195,33 @@ async function loadStatus() {
     window._statusError = true;
     tl.innerHTML = '<div class="empty">' + t('status_unavailable') + '</div>';
   }
+}
+
+// Render the "not covered by backup" list from the active language dictionary.
+function renderCannotList() {
+  const box = document.getElementById('cannot-list');
+  if (!box) return;
+  const lang = document.documentElement.getAttribute('data-lang') || 'en-US';
+  const dict = Object.assign({}, i18n['en-US'], i18n[lang] || {});
+  const items = dict.cannot_items || [];
+  box.innerHTML = '';
+  items.forEach((it) => {
+    const row = document.createElement('div');
+    row.className = 'cannot-item';
+    row.innerHTML = `
+      <svg class="cannot-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      <div class="cannot-body">
+        <div class="cannot-title"></div>
+        <div class="cannot-desc"></div>
+      </div>`;
+    row.querySelector('.cannot-title').textContent = it.title;
+    row.querySelector('.cannot-desc').textContent = it.desc;
+    box.appendChild(row);
+  });
 }
 
 // Re-render the timeline after a language switch: real data if present,
