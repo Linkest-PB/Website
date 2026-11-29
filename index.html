@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>kernel.linkest.org — Linkest Foundation Projects Backup</title>
+<!-- Favicon: official BreadFish logo hosted in the Logo repository -->
+<link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/Linkest-FDT/Logo/main/linkest-foundation-logo.svg">
+<link rel="alternate icon" href="https://raw.githubusercontent.com/Linkest-FDT/Logo/main/linkest-foundation-logo.ico">
+<title>kernel.linkest.org — Linkest Foundation™ Projects Backup</title>
 <meta name="description" content="Off-site disaster recovery mirror for every Linkest-FDT repository: code, Issues, PRs, Discussions, Releases and security advisories.">
 <style>
 /* ============================================================
@@ -130,7 +133,19 @@ body {
   font-size: 15px;
   color: var(--ink);
   text-decoration: none;
+  min-width: 0;
 }
+
+/* Trademark symbol (TM) rendered as a raised superscript */
+.tm {
+  font-size: 0.62em;
+  font-weight: 700;
+  vertical-align: super;
+  margin-left: 2px;
+  color: var(--ink-2);
+}
+
+.brand-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .brand-mark {
   height: 40px;
@@ -359,8 +374,34 @@ html[dir="rtl"] .topbar { flex-direction: row-reverse; }
 html[dir="rtl"] .brand { flex-direction: row-reverse; }
 html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
 
+/* Mobile layout: keep the brand mark and title on one row, shrink the hero
+   logo so it never overflows or misaligns under the h1 */
+@media (max-width: 640px) {
+  .topbar {
+    padding: 14px 16px;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .brand { font-size: 14px; gap: 8px; }
+  .brand-mark { height: 34px; flex-shrink: 0; }
+  .brand-mark .logo-svg { height: 34px; }
+  .lang-btn { padding: 6px 9px; font-size: 12px; flex-shrink: 0; }
+
+  header.hero { padding: 36px 0 24px; }
+  .logo-mark {
+    width: 220px; height: 74px;
+    margin-bottom: 14px;
+  }
+  .logo-mark .logo-svg { width: 220px; height: 74px; }
+  h1 { font-size: 24px; }
+  .subtitle { font-size: 15px; }
+}
+
+/* Respect the OS "reduce motion" setting: freeze the floating background blocks
+   entirely (no animation, no residual opacity) instead of leaving them visible */
 @media (prefers-reduced-motion: reduce) {
-  .block { animation: none; opacity: 0; }
+  .block { animation: none !important; opacity: 0 !important; }
+  .blocks { display: none; }
 }
 </style>
 </head>
@@ -396,7 +437,7 @@ html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
         </g>
       </svg>
     </span>
-    <span class="brand-name" data-i18n="brand">Linkest Foundation · Backup</span>
+    <span class="brand-name" data-i18n="brand">Linkest Foundation™ · Backup</span>
   </a>
 
   <div class="lang-switcher">
@@ -435,7 +476,7 @@ html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
         </g>
       </svg>
     </div>
-    <h1 data-i18n="hero_title">Linkest Foundation Projects Backup</h1>
+    <h1 data-i18n="hero_title">Linkest Foundation™ Projects Backup</h1>
     <p class="subtitle" data-i18n="hero_subtitle">
       Off-site disaster recovery mirror for the whole Linkest-FDT organization.
       If the primary organization fails, recover code, Issues, PRs, Discussions,
@@ -465,7 +506,7 @@ html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
   </section>
 
   <footer>
-    <span id="copyright">© <span id="copy-year">2026</span> Linkest Foundation and its affiliated organizations. All rights reserved.</span>
+    <span id="copyright">© <span id="copy-year">2026</span> Linkest Foundation™ and its affiliated organizations. All rights reserved.</span>
     <a href="https://linkest.org">linkest.org</a>
   </footer>
 
@@ -498,8 +539,8 @@ const languages = [
 
 const i18n = {
   'en-US': {
-    brand: "Linkest Foundation · Backup",
-    hero_title: "Linkest Foundation Projects Backup",
+    brand: "Linkest Foundation™ · Backup",
+    hero_title: "Linkest Foundation™ Projects Backup",
     hero_subtitle: "Off-site disaster recovery mirror for the whole Linkest-FDT organization. If the primary organization fails, recover code, Issues, PRs, Discussions, Releases and security advisories from here.",
     hero_badge: "Disaster Recovery · Warm Standby",
     overview_title: "Backup Overview",
@@ -520,8 +561,8 @@ const i18n = {
     freq_daily: "Daily"
   },
   'zh-CN': {
-    brand: "Linkest Foundation · 灾备",
-    hero_title: "Linkest Foundation 项目灾备",
+    brand: "Linkest Foundation™ · 灾备",
+    hero_title: "Linkest Foundation™ 项目灾备",
     hero_subtitle: "Linkest-FDT 全组织项目的异地灾备镜像。主组织出现故障时，可从此处快速恢复代码、Issue、PR、Discussions、Releases 与安全公告。",
     hero_badge: "异地灾备 · 热备",
     overview_title: "备份概览",
@@ -542,8 +583,8 @@ const i18n = {
     freq_daily: "每日"
   },
   'zh-TW': {
-    brand: "Linkest Foundation · 災備",
-    hero_title: "Linkest Foundation 專案災備",
+    brand: "Linkest Foundation™ · 災備",
+    hero_title: "Linkest Foundation™ 專案災備",
     hero_subtitle: "Linkest-FDT 全組織專案的異地災備鏡像。主組織發生故障時，可從此處快速恢復程式碼、Issue、PR、Discussions、Releases 與安全公告。",
     hero_badge: "異地災備 · 熱備",
     overview_title: "備份概覽",
@@ -564,8 +605,8 @@ const i18n = {
     freq_daily: "每日"
   },
   'ja-JP': {
-    brand: "Linkest Foundation · バックアップ",
-    hero_title: "Linkest Foundation プロジェクトバックアップ",
+    brand: "Linkest Foundation™ · バックアップ",
+    hero_title: "Linkest Foundation™ プロジェクトバックアップ",
     hero_subtitle: "Linkest-FDT 組織全体のオフサイト災害復旧ミラー。主組織に障害が発生した場合、ここからコード・Issue・PR・Discussions・Releases・セキュリティ勧告を復元できます。",
     hero_badge: "災害復旧 · ホットスタンバイ",
     overview_title: "バックアップ概要",
@@ -586,8 +627,8 @@ const i18n = {
     freq_daily: "毎日"
   },
   'ru-RU': {
-    brand: "Linkest Foundation · Резерв",
-    hero_title: "Резервное копирование проектов Linkest Foundation",
+    brand: "Linkest Foundation™ · Резерв",
+    hero_title: "Резервное копирование проектов Linkest Foundation™",
     hero_subtitle: "Внестороннее зеркало аварийного восстановления всей организации Linkest-FDT. При сбое основной организации отсюда можно восстановить код, Issues, PR, Discussions, Releases и уведомления о безопасности.",
     hero_badge: "Аварийное восстановление · Горячий резерв",
     overview_title: "Обзор резервных копий",
@@ -608,8 +649,8 @@ const i18n = {
     freq_daily: "Ежедневно"
   },
   'de-DE': {
-    brand: "Linkest Foundation · Backup",
-    hero_title: "Linkest Foundation Projekt-Backup",
+    brand: "Linkest Foundation™ · Backup",
+    hero_title: "Linkest Foundation™ Projekt-Backup",
     hero_subtitle: "Externes Disaster-Recovery-Mirror der gesamten Linkest-FDT-Organisation. Wenn die Hauptorganisation ausfällt, können hier Code, Issues, PRs, Discussions, Releases und Sicherheitshinweise wiederhergestellt werden.",
     hero_badge: "Disaster Recovery · Warmstandby",
     overview_title: "Backup-Übersicht",
@@ -630,8 +671,8 @@ const i18n = {
     freq_daily: "Täglich"
   },
   'fr-FR': {
-    brand: "Linkest Foundation · Sauvegarde",
-    hero_title: "Sauvegarde des projets Linkest Foundation",
+    brand: "Linkest Foundation™ · Sauvegarde",
+    hero_title: "Sauvegarde des projets Linkest Foundation™",
     hero_subtitle: "Miroir de reprise après sinistre hors site pour toute l'organisation Linkest-FDT. Si l'organisation principale échoue, récupérez ici le code, les Issues, les PR, les Discussions, les Releases et les avis de sécurité.",
     hero_badge: "Reprise après sinistre · Secours chaud",
     overview_title: "Aperçu des sauvegardes",
@@ -652,8 +693,8 @@ const i18n = {
     freq_daily: "Quotidien"
   },
   'es-ES': {
-    brand: "Linkest Foundation · Copia",
-    hero_title: "Copia de seguridad de proyectos de Linkest Foundation",
+    brand: "Linkest Foundation™ · Copia",
+    hero_title: "Copia de seguridad de proyectos de Linkest Foundation™",
     hero_subtitle: "Espejo de recuperación ante desastres fuera de sitio para toda la organización Linkest-FDT. Si la organización principal falla, recupera aquí código, Issues, PRs, Discussions, Releases y avisos de seguridad.",
     hero_badge: "Recuperación ante desastres · Reserva activa",
     overview_title: "Resumen de copias de seguridad",
@@ -674,8 +715,8 @@ const i18n = {
     freq_daily: "Diario"
   },
   'pt-BR': {
-    brand: "Linkest Foundation · Backup",
-    hero_title: "Backup de projetos da Linkest Foundation",
+    brand: "Linkest Foundation™ · Backup",
+    hero_title: "Backup de projetos da Linkest Foundation™",
     hero_subtitle: "Espelho de recuperação de desastres fora do local para toda a organização Linkest-FDT. Se a organização principal falhar, recupere aqui código, Issues, PRs, Discussions, Releases e avisos de segurança.",
     hero_badge: "Recuperação de desastres · Reserva ativa",
     overview_title: "Visão geral dos backups",
@@ -696,8 +737,8 @@ const i18n = {
     freq_daily: "Diário"
   },
   'it-IT': {
-    brand: "Linkest Foundation · Backup",
-    hero_title: "Backup dei progetti di Linkest Foundation",
+    brand: "Linkest Foundation™ · Backup",
+    hero_title: "Backup dei progetti di Linkest Foundation™",
     hero_subtitle: "Mirror di disaster recovery fuori sede per l'intera organizzazione Linkest-FDT. Se l'organizzazione principale non riesce, qui puoi ripristinare codice, Issues, PR, Discussions, Releases e avvisi di sicurezza.",
     hero_badge: "Disaster Recovery · Riserva calda",
     overview_title: "Panoramica dei backup",
@@ -718,8 +759,8 @@ const i18n = {
     freq_daily: "Giornaliero"
   },
   'ko-KR': {
-    brand: "Linkest Foundation · 백업",
-    hero_title: "Linkest Foundation 프로젝트 백업",
+    brand: "Linkest Foundation™ · 백업",
+    hero_title: "Linkest Foundation™ 프로젝트 백업",
     hero_subtitle: "Linkest-FDT 전체 조직의 오프사이트 재해 복구 미러. 주 조직에 장애가 발생하면 여기서 코드, Issue, PR, Discussions, Releases, 보안 공지를 복구할 수 있습니다.",
     hero_badge: "재해 복구 · 핫 스탠바이",
     overview_title: "백업 개요",
@@ -740,8 +781,8 @@ const i18n = {
     freq_daily: "매일"
   },
   'pl-PL': {
-    brand: "Linkest Foundation · Kopia",
-    hero_title: "Kopia zapasowa projektów Linkest Foundation",
+    brand: "Linkest Foundation™ · Kopia",
+    hero_title: "Kopia zapasowa projektów Linkest Foundation™",
     hero_subtitle: "Zewnętrzne lustro odzyskiwania po awarii dla całej organizacji Linkest-FDT. W przypadku awarii głównej organizacji odzyskasz tutaj kod, Issues, PR, Discussions, Releases i ostrzeżenia bezpieczeństwa.",
     hero_badge: "Odzyskiwanie po awarii · Gorąca rezerwa",
     overview_title: "Przegląd kopii zapasowych",
@@ -762,8 +803,8 @@ const i18n = {
     freq_daily: "Codziennie"
   },
   'ar-SA': {
-    brand: "Linkest Foundation · النسخ الاحتياطي",
-    hero_title: "نسخ احتياطي لمشاريع Linkest Foundation",
+    brand: "Linkest Foundation™ · النسخ الاحتياطي",
+    hero_title: "نسخ احتياطي لمشاريع Linkest Foundation™",
     hero_subtitle: "مرآة خارجية للتعافي من الكوارث لمنظمة Linkest-FDT بأكملها. عند فشل المنظمة الرئيسية، يمكنك استعادة الكود وIssues وPRs وDiscussions وReleases والتنبيهات الأمنية من هنا.",
     hero_badge: "التعافي من الكوارث · احتياطي ساخن",
     overview_title: "نظرة عامة على النسخ الاحتياطي",
