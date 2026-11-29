@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kernel.linkest.org — Linkest Foundation Projects Backup</title>
+<meta name="description" content="Off-site disaster recovery mirror for every Linkest-FDT repository: code, Issues, PRs, Discussions, Releases and security advisories.">
+<style>
+/* ============================================================
+   kernel.linkest.org — Linkest Foundation Projects Backup
+   视觉：Cloudreve 式浅蓝 / 淡黄 / 白 柔渐变
+         3DS 主菜单式自下而上漂浮的半透明小方块
+   ============================================================ */
+
+:root {
+  --bg-top:    #eef4ff;
+  --bg-mid:    #ffffff;
+  --bg-bottom: #fff7e6;
+
+  --brand:       #377dff;
+  --brand-hover:  #5b93ff;
+  --brand-deep:   #2f6ad9;
+  --brand-soft:   rgba(55, 125, 255, 0.12);
+
+  --ink:       #1f2937;
+  --ink-2:     #4b5563;
+  --ink-3:     #9ca3af;
+
+  --card:      rgba(255, 255, 255, 0.72);
+  --card-line: rgba(55, 125, 255, 0.12);
+
+  --block-blue:  rgba(99, 165, 250, 0.35);
+  --block-yellow: rgba(252, 211, 77, 0.30);
+  --block-white: rgba(255, 255, 255, 0.55);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    to bottom,
+    var(--bg-top) 0%,
+    var(--bg-mid) 45%,
+    var(--bg-bottom) 100%
+  );
+}
+
+.bg-gradient::before,
+.bg-gradient::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+}
+.bg-gradient::before {
+  width: 560px; height: 560px;
+  top: -180px; left: -120px;
+  background: radial-gradient(circle, #cfe3ff, transparent 70%);
+}
+.bg-gradient::after {
+  width: 620px; height: 620px;
+  bottom: -220px; right: -160px;
+  background: radial-gradient(circle, #ffeec2, transparent 70%);
+}
+
+.blocks {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.block {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 4px;
+  opacity: 0;
+  animation: floatUp linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: var(--peak, 0.35); }
+  50% {
+    transform: translateY(-55vh) translateX(var(--drift, 20px)) rotate(90deg);
+  }
+  90% { opacity: var(--peak, 0.35); }
+  100% {
+    transform: translateY(-110vh) translateX(calc(var(--drift, 20px) * -1)) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.topbar {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand-mark {
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+.brand-mark .logo-svg { height: 40px; width: auto; display: block; }
+
+.lang-switcher { position: relative; display: inline-block; }
+
+.lang-btn {
+  background: var(--brand-soft);
+  border: 1px solid var(--card-line);
+  color: var(--brand-deep);
+  padding: 7px 11px;
+  border-radius: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all .2s ease;
+  font-size: 13px;
+}
+.lang-btn:hover { background: rgba(55,125,255,.2); border-color: var(--brand); color: var(--brand-deep); }
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 8px;
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.18);
+  min-width: 150px;
+  z-index: 101;
+  max-height: 380px;
+  overflow-y: auto;
+}
+.dropdown-content.show { display: block; }
+.dropdown-content a {
+  display: block;
+  padding: 9px 16px;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+}
+.dropdown-content a:hover { background: var(--brand-soft); color: var(--brand-deep); }
+
+.machine-ast { font-size: 10px; color: var(--ink-3); margin-left: 2px; vertical-align: super; }
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px 24px 80px;
+}
+
+header.hero {
+  text-align: center;
+  padding: 60px 0 36px;
+}
+
+.logo-mark {
+  width: 360px; height: 120px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 10px 24px rgba(1,122,255,.22));
+}
+.logo-mark .logo-svg { width: 360px; height: 120px; display: block; }
+
+h1 {
+  font-size: 30px;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: var(--ink-2);
+  font-size: 16px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.panel {
+  margin-top: 40px;
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-line);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 12px 40px rgba(55, 125, 255, 0.08);
+}
+
+.panel h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.repo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px;
+  border-bottom: 1px solid rgba(55, 125, 255, 0.08);
+}
+.repo-row:last-child { border-bottom: none; }
+
+.repo-name { font-weight: 600; }
+.repo-meta { color: var(--ink-3); font-size: 13px; }
+.repo-size { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+.status-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  margin-right: 8px;
+}
+
+footer {
+  margin-top: 56px;
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+footer a { color: var(--brand); text-decoration: none; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+.stat .num { font-size: 26px; font-weight: 800; color: var(--brand-deep); font-variant-numeric: tabular-nums; }
+.stat .lbl { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+
+.timeline { margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+.snapshot {
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 16px;
+  padding: 20px 22px;
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.snapshot .when { font-weight: 700; }
+.snapshot .tag { color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+.snapshot .ver { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: var(--ink-2); }
+
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pill.ok { background: rgba(34,197,94,.14); color: #16a34a; }
+.pill.warn { background: rgba(249,185,52,.16); color: #b7791f; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #377dff, #5b93ff);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(55,125,255,.25);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(55,125,255,.32); }
+.btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.btn.ghost {
+  background: transparent;
+  color: var(--brand-deep);
+  box-shadow: none;
+  border: 1px solid var(--card-line);
+}
+
+.hint { color: var(--ink-3); font-size: 13px; margin-top: 10px; }
+.empty { color: var(--ink-3); text-align: center; padding: 40px 0; }
+
+.footer-notice {
+  max-width: 960px;
+  margin: 24px auto 0;
+  padding: 0 24px 32px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.footer-notice .ast { color: var(--brand-deep); font-weight: bold; }
+
+html[dir="rtl"] .topbar { flex-direction: row-reverse; }
+html[dir="rtl"] .brand { flex-direction: row-reverse; }
+html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .block { animation: none; opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Gradient backdrop: light blue -> white -> warm cream yellow -->
+<div class="bg-gradient"></div>
+
+<!-- 3DS floating blocks (generated by JS) -->
+<div class="blocks" id="blocks"></div>
+
+<!-- Top bar: brand mark + language switcher -->
+<header class="topbar">
+  <a href="/" class="brand">
+    <span class="brand-mark">
+      <!-- Kunpeng graphic (user-provided SVG, inline) -->
+      <svg viewBox="0 0 900 300" role="img" aria-label="Linkest Foundation" class="logo-svg">
+        <defs>
+          <linearGradient id="kunpengGradBY-top" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#017aff"/>
+            <stop offset="100%" stop-color="#ffcc00"/>
+          </linearGradient>
+          <mask id="linkCutout-top">
+            <rect width="100" height="100" fill="white" />
+            <rect x="25" y="48" width="38" height="14" rx="7" transform="rotate(35 44 55)" fill="none" stroke="black" stroke-width="7" />
+            <rect x="36" y="36" width="38" height="14" rx="7" transform="rotate(35 55 43)" fill="none" stroke="black" stroke-width="7" />
+            <circle cx="82" cy="35" r="3" fill="black" />
+          </mask>
+        </defs>
+        <g transform="translate(342, 30) scale(2.4)">
+          <path d="M 10,60 C 10,30 50,10 80,20 C 100,30 95,65 75,80 C 50,100 15,85 10,60 Z"
+                fill="url(#kunpengGradBY-top)" mask="url(#linkCutout-top)" />
+        </g>
+      </svg>
+    </span>
+    <span class="brand-name" data-i18n="brand">Linkest Foundation · Backup</span>
+  </a>
+
+  <div class="lang-switcher">
+    <button class="lang-btn" aria-label="Choose Language" id="lang-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="2" y1="12" x2="22" y2="12"></line>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+      </svg>
+    </button>
+    <div class="dropdown-content" id="lang-menu"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <header class="hero">
+    <div class="logo-mark">
+      <!-- Kunpeng graphic (user-provided SVG, inline, hero) -->
+      <svg viewBox="0 0 900 300" role="img" aria-label="Linkest Foundation" class="logo-svg hero-logo">
+        <defs>
+          <linearGradient id="kunpengGradBY-hero" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#017aff"/>
+            <stop offset="100%" stop-color="#ffcc00"/>
+          </linearGradient>
+          <mask id="linkCutout-hero">
+            <rect width="100" height="100" fill="white" />
+            <rect x="25" y="48" width="38" height="14" rx="7" transform="rotate(35 44 55)" fill="none" stroke="black" stroke-width="7" />
+            <rect x="36" y="36" width="38" height="14" rx="7" transform="rotate(35 55 43)" fill="none" stroke="black" stroke-width="7" />
+            <circle cx="82" cy="35" r="3" fill="black" />
+          </mask>
+        </defs>
+        <g transform="translate(342, 30) scale(2.4)">
+          <path d="M 10,60 C 10,30 50,10 80,20 C 100,30 95,65 75,80 C 50,100 15,85 10,60 Z"
+                fill="url(#kunpengGradBY-hero)" mask="url(#linkCutout-hero)" />
+        </g>
+      </svg>
+    </div>
+    <h1 data-i18n="hero_title">Linkest Foundation Projects Backup</h1>
+    <p class="subtitle" data-i18n="hero_subtitle">
+      Off-site disaster recovery mirror for the whole Linkest-FDT organization.
+      If the primary organization fails, recover code, Issues, PRs, Discussions,
+      Releases and security advisories from here.
+    </p>
+    <span class="badge" data-i18n="hero_badge">Disaster Recovery · Warm Standby</span>
+  </header>
+
+  <!-- Public overview (read-only public manifest, no private data) -->
+  <section class="panel">
+    <h2><span class="status-dot"></span><span data-i18n="overview_title">Backup Overview</span></h2>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="num" id="stat-latest">—</div><div class="lbl" data-i18n="stat_latest">Latest backup</div></div>
+      <div class="stat"><div class="num" id="stat-repos">—</div><div class="lbl" data-i18n="stat_repos">Repos backed up</div></div>
+      <div class="stat"><div class="num" id="stat-frequency" data-i18n="freq_daily">Daily</div><div class="lbl" data-i18n="stat_frequency">Frequency</div></div>
+      <div class="stat"><div class="num" id="stat-retention">3</div><div class="lbl" data-i18n="stat_retention">Retained copies</div></div>
+    </div>
+    <p class="hint" data-i18n="overview_hint">Download requires Cloudflare Access sign-in; unauthenticated visitors cannot reach private repository content.</p>
+  </section>
+
+  <!-- Snapshot history (last 3) -->
+  <section class="panel">
+    <h2><span class="status-dot"></span><span data-i18n="timeline_title">Snapshot History</span></h2>
+    <div class="timeline" id="timeline">
+      <div class="empty" data-i18n="loading">Reading backup status…</div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-i18n="footer_line">Linkest Foundation · a non-profit, non-entity collaborative open-source community foundation ·</span>
+    <a href="https://linkest.org">linkest.org</a>
+  </footer>
+
+</main>
+
+<script>
+// API base: same-origin uses /status, /download; local dev can point at the Worker preview
+const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+  ? 'http://localhost:8787'
+  : '';
+
+/* ============================================================
+   i18n — 13 languages, copied from the reference landing mechanism
+   ============================================================ */
+const languages = [
+  { code: 'en-US', name: 'English', rtl: false, isMachine: false },
+  { code: 'zh-CN', name: '简体中文', rtl: false, isMachine: false },
+  { code: 'zh-TW', name: '繁體中文', rtl: false, isMachine: false },
+  { code: 'ja-JP', name: '日本語', rtl: false, isMachine: true },
+  { code: 'ru-RU', name: 'Русский', rtl: false, isMachine: true },
+  { code: 'de-DE', name: 'Deutsch', rtl: false, isMachine: true },
+  { code: 'fr-FR', name: 'Français', rtl: false, isMachine: true },
+  { code: 'es-ES', name: 'Español', rtl: false, isMachine: true },
+  { code: 'pt-BR', name: 'Português', rtl: false, isMachine: true },
+  { code: 'it-IT', name: 'Italiano', rtl: false, isMachine: true },
+  { code: 'ko-KR', name: '한국어', rtl: false, isMachine: true },
+  { code: 'pl-PL', name: 'Polski', rtl: false, isMachine: true },
+  { code: 'ar-SA', name: 'العربية', rtl: true, isMachine: true }
+];
+
+const i18n = {
+  'en-US': {
+    brand: "Linkest Foundation · Backup",
+    hero_title: "Linkest Foundation Projects Backup",
+    hero_subtitle: "Off-site disaster recovery mirror for the whole Linkest-FDT organization. If the primary organization fails, recover code, Issues, PRs, Discussions, Releases and security advisories from here.",
+    hero_badge: "Disaster Recovery · Warm Standby",
+    overview_title: "Backup Overview",
+    stat_latest: "Latest backup", stat_repos: "Repos backed up", stat_frequency: "Frequency", stat_retention: "Retained copies",
+    overview_hint: "Download requires Cloudflare Access sign-in; unauthenticated visitors cannot reach private repository content.",
+    timeline_title: "Snapshot History",
+    loading: "Reading backup status…",
+    empty_no_snapshot: "No snapshots yet; waiting for the first backup run.",
+    status_unavailable: "Unable to read backup status. Please try again later.",
+    pill_success: "Success",
+    pick_repo_prompt: "Enter the repository name to download (e.g. Origin-Dev):",
+    need_login: "You must sign in through Cloudflare Access first.",
+    download_failed: "Download failed: ",
+    network_error: "Network error: ",
+    git_shallow_done: "Download complete (shallow snapshot)\nThis copy only contains the code from the backup day, with no Git history; you cannot roll back to older commits.",
+    git_full_done: "Download complete (full history)\nThis copy contains the full Git history; you can roll back to any commit.",
+    machine_trans_notice: "",
+    freq_daily: "Daily"
+  },
+  'zh-CN': {
+    brand: "Linkest Foundation · 灾备",
+    hero_title: "Linkest Foundation 项目灾备",
+    hero_subtitle: "Linkest-FDT 全组织项目的异地灾备镜像。主组织出现故障时，可从此处快速恢复代码、Issue、PR、Discussions、Releases 与安全公告。",
+    hero_badge: "异地灾备 · 热备",
+    overview_title: "备份概览",
+    stat_latest: "最近备份", stat_repos: "已备份仓库", stat_frequency: "备份频率", stat_retention: "保留份数",
+    overview_hint: "下载需经 Cloudflare Access 登录；未登录者无法获取私有仓库内容。",
+    timeline_title: "快照历史",
+    loading: "正在读取备份状态…",
+    empty_no_snapshot: "暂无快照，等待首次备份运行。",
+    status_unavailable: "无法读取备份状态。请稍后再试。",
+    pill_success: "成功",
+    pick_repo_prompt: "请输入要下载的仓库名（例如 Origin-Dev）：",
+    need_login: "需要先通过 Cloudflare Access 登录。",
+    download_failed: "下载失败：",
+    network_error: "网络错误：",
+    git_shallow_done: "下载完成（浅快照 shallow）\n这份只含备份当天代码，不含 Git 历史，无法回滚到旧 commit。",
+    git_full_done: "下载完成（全量历史 full）\n这份含完整 Git 历史，可回滚到任意 commit。",
+    machine_trans_notice: "",
+    freq_daily: "每日"
+  },
+  'zh-TW': {
+    brand: "Linkest Foundation · 災備",
+    hero_title: "Linkest Foundation 專案災備",
+    hero_subtitle: "Linkest-FDT 全組織專案的異地災備鏡像。主組織發生故障時，可從此處快速恢復程式碼、Issue、PR、Discussions、Releases 與安全公告。",
+    hero_badge: "異地災備 · 熱備",
+    overview_title: "備份概覽",
+    stat_latest: "最近備份", stat_repos: "已備份倉庫", stat_frequency: "備份頻率", stat_retention: "保留份數",
+    overview_hint: "下載需經 Cloudflare Access 登入；未登入者無法取得私有倉庫內容。",
+    timeline_title: "快照歷史",
+    loading: "正在讀取備份狀態…",
+    empty_no_snapshot: "暫無快照，等待首次備份運行。",
+    status_unavailable: "無法讀取備份狀態。請稍後再試。",
+    pill_success: "成功",
+    pick_repo_prompt: "請輸入要下載的倉庫名（例如 Origin-Dev）：",
+    need_login: "需要先透過 Cloudflare Access 登入。",
+    download_failed: "下載失敗：",
+    network_error: "網路錯誤：",
+    git_shallow_done: "下載完成（淺快照 shallow）\n這份只含備份當天程式碼，不含 Git 歷史，無法回滾到舊 commit。",
+    git_full_done: "下載完成（全量歷史 full）\n這份含完整 Git 歷史，可回滾到任意 commit。",
+    machine_trans_notice: "",
+    freq_daily: "每日"
+  },
+  'ja-JP': {
+    brand: "Linkest Foundation · バックアップ",
+    hero_title: "Linkest Foundation プロジェクトバックアップ",
+    hero_subtitle: "Linkest-FDT 組織全体のオフサイト災害復旧ミラー。主組織に障害が発生した場合、ここからコード・Issue・PR・Discussions・Releases・セキュリティ勧告を復元できます。",
+    hero_badge: "災害復旧 · ホットスタンバイ",
+    overview_title: "バックアップ概要",
+    stat_latest: "最新バックアップ", stat_repos: "バックアップ済みリポジトリ", stat_frequency: "頻度", stat_retention: "保持コピー数",
+    overview_hint: "ダウンロードには Cloudflare Access へのサインインが必要です。未認証ではプライベートリポジトリにアクセスできません。",
+    timeline_title: "スナップショット履歴",
+    loading: "バックアップ状況を読み込み中…",
+    empty_no_snapshot: "スナップショットがありません。初回バックアップの実行を待っています。",
+    status_unavailable: "バックアップ状況を読み込めません。後でもう一度お試しください。",
+    pill_success: "成功",
+    pick_repo_prompt: "ダウンロードするリポジトリ名を入力してください（例: Origin-Dev）：",
+    need_login: "まず Cloudflare Access でサインインしてください。",
+    download_failed: "ダウンロード失敗：",
+    network_error: "ネットワークエラー：",
+    git_shallow_done: "ダウンロード完了（浅いスナップショット shallow）\nこのコピーはバックアップ当日のコードのみで、Git 履歴を含まず、過去のコミットへ巻き戻せません。",
+    git_full_done: "ダウンロード完了（全履歴 full）\nこのコピーは完全な Git 履歴を含み、任意のコミットへ巻き戻せます。",
+    machine_trans_notice: "* 一部の言語は機械翻訳によって提供されています。コミュニティによる修正を歓迎します。",
+    freq_daily: "毎日"
+  },
+  'ru-RU': {
+    brand: "Linkest Foundation · Резерв",
+    hero_title: "Резервное копирование проектов Linkest Foundation",
+    hero_subtitle: "Внестороннее зеркало аварийного восстановления всей организации Linkest-FDT. При сбое основной организации отсюда можно восстановить код, Issues, PR, Discussions, Releases и уведомления о безопасности.",
+    hero_badge: "Аварийное восстановление · Горячий резерв",
+    overview_title: "Обзор резервных копий",
+    stat_latest: "Последняя копия", stat_repos: "Скопировано репозиториев", stat_frequency: "Частота", stat_retention: "Хранится копий",
+    overview_hint: "Для скачивания нужен вход через Cloudflare Access; без входа приватные репозитории недоступны.",
+    timeline_title: "История снимков",
+    loading: "Чтение статуса резервных копий…",
+    empty_no_snapshot: "Снимков пока нет; ожидается первый запуск резервного копирования.",
+    status_unavailable: "Не удалось прочитать статус. Попробуйте позже.",
+    pill_success: "Успешно",
+    pick_repo_prompt: "Введите имя репозитория для скачивания (например, Origin-Dev):",
+    need_login: "Сначала выполните вход через Cloudflare Access.",
+    download_failed: "Ошибка скачивания: ",
+    network_error: "Сетевая ошибка: ",
+    git_shallow_done: "Скачивание завершено (мелкий снимок)\nЭта копия содержит только код за день резервной копии, без истории Git; откат к старым коммитам невозможен.",
+    git_full_done: "Скачивание завершено (полная история)\nЭта копия содержит полную историю Git; можно откатиться к любому коммиту.",
+    machine_trans_notice: "* Некоторые языки предоставлены машинным переводом. Мы приветствуем исправления от сообщества.",
+    freq_daily: "Ежедневно"
+  },
+  'de-DE': {
+    brand: "Linkest Foundation · Backup",
+    hero_title: "Linkest Foundation Projekt-Backup",
+    hero_subtitle: "Externes Disaster-Recovery-Mirror der gesamten Linkest-FDT-Organisation. Wenn die Hauptorganisation ausfällt, können hier Code, Issues, PRs, Discussions, Releases und Sicherheitshinweise wiederhergestellt werden.",
+    hero_badge: "Disaster Recovery · Warmstandby",
+    overview_title: "Backup-Übersicht",
+    stat_latest: "Letztes Backup", stat_repos: "Gesicherte Repos", stat_frequency: "Häufigkeit", stat_retention: "Aufbewahrte Kopien",
+    overview_hint: "Der Download erfordert die Anmeldung über Cloudflare Access; ohne Anmeldung sind private Repos nicht erreichbar.",
+    timeline_title: "Schnappschuss-Verlauf",
+    loading: "Backup-Status wird gelesen…",
+    empty_no_snapshot: "Noch keine Schnappschüsse; der erste Backup-Lauf wird erwartet.",
+    status_unavailable: "Backup-Status kann nicht gelesen werden. Bitte später erneut versuchen.",
+    pill_success: "Erfolg",
+    pick_repo_prompt: "Geben Sie den Repository-Namen zum Download ein (z. B. Origin-Dev):",
+    need_login: "Sie müssen sich zuerst über Cloudflare Access anmelden.",
+    download_failed: "Download fehlgeschlagen: ",
+    network_error: "Netzwerkfehler: ",
+    git_shallow_done: "Download abgeschlossen (flacher Schnappschuss)\nDiese Kopie enthält nur den Code des Backup-Tags, keine Git-Historie; ein Rollback auf ältere Commits ist nicht möglich.",
+    git_full_done: "Download abgeschlossen (vollständige Historie)\nDiese Kopie enthält die vollständige Git-Historie; Sie können zu jedem Commit zurückkehren.",
+    machine_trans_notice: "* Einige Sprachen werden maschinell übersetzt. Korrekturen aus der Community sind willkommen.",
+    freq_daily: "Täglich"
+  },
+  'fr-FR': {
+    brand: "Linkest Foundation · Sauvegarde",
+    hero_title: "Sauvegarde des projets Linkest Foundation",
+    hero_subtitle: "Miroir de reprise après sinistre hors site pour toute l'organisation Linkest-FDT. Si l'organisation principale échoue, récupérez ici le code, les Issues, les PR, les Discussions, les Releases et les avis de sécurité.",
+    hero_badge: "Reprise après sinistre · Secours chaud",
+    overview_title: "Aperçu des sauvegardes",
+    stat_latest: "Dernière sauvegarde", stat_repos: "Dépôts sauvegardés", stat_frequency: "Fréquence", stat_retention: "Copies conservées",
+    overview_hint: "Le téléchargement nécessite une connexion via Cloudflare Access ; sans connexion, les dépôts privés sont inaccessibles.",
+    timeline_title: "Historique des instantanés",
+    loading: "Lecture de l'état des sauvegardes…",
+    empty_no_snapshot: "Aucun instantané pour l'instant ; attente de la première exécution.",
+    status_unavailable: "Impossible de lire l'état des sauvegardes. Réessayez plus tard.",
+    pill_success: "Succès",
+    pick_repo_prompt: "Entrez le nom du dépôt à télécharger (ex. Origin-Dev) :",
+    need_login: "Vous devez d'abord vous connecter via Cloudflare Access.",
+    download_failed: "Échec du téléchargement : ",
+    network_error: "Erreur réseau : ",
+    git_shallow_done: "Téléchargement terminé (instantané superficiel)\nCette copie ne contient que le code du jour de la sauvegarde, sans historique Git ; impossible de revenir à d'anciens commits.",
+    git_full_done: "Téléchargement terminé (historique complet)\nCette copie contient l'historique Git complet ; vous pouvez revenir à n'importe quel commit.",
+    machine_trans_notice: "* Certaines langues sont traduites automatiquement. Les corrections de la communauté sont les bienvenues.",
+    freq_daily: "Quotidien"
+  },
+  'es-ES': {
+    brand: "Linkest Foundation · Copia",
+    hero_title: "Copia de seguridad de proyectos de Linkest Foundation",
+    hero_subtitle: "Espejo de recuperación ante desastres fuera de sitio para toda la organización Linkest-FDT. Si la organización principal falla, recupera aquí código, Issues, PRs, Discussions, Releases y avisos de seguridad.",
+    hero_badge: "Recuperación ante desastres · Reserva activa",
+    overview_title: "Resumen de copias de seguridad",
+    stat_latest: "Última copia", stat_repos: "Repos respaldados", stat_frequency: "Frecuencia", stat_retention: "Copias retenidas",
+    overview_hint: "La descarga requiere iniciar sesión con Cloudflare Access; sin sesión no se accede a los repositorios privados.",
+    timeline_title: "Historial de instantáneas",
+    loading: "Leyendo el estado de las copias…",
+    empty_no_snapshot: "Aún no hay instantáneas; se espera la primera ejecución.",
+    status_unavailable: "No se puede leer el estado de las copias. Inténtelo más tarde.",
+    pill_success: "Éxito",
+    pick_repo_prompt: "Introduce el nombre del repositorio a descargar (p. ej. Origin-Dev):",
+    need_login: "Primero debes iniciar sesión a través de Cloudflare Access.",
+    download_failed: "Error de descarga: ",
+    network_error: "Error de red: ",
+    git_shallow_done: "Descarga completada (instantánea superficial)\nEsta copia solo contiene el código del día de la copia, sin historial Git; no se puede revertir a commits antiguos.",
+    git_full_done: "Descarga completada (historial completo)\nEsta copia contiene el historial Git completo; puedes revertir a cualquier commit.",
+    machine_trans_notice: "* Algunos idiomas están traducidos automáticamente. Se agradecen las correcciones de la comunidad.",
+    freq_daily: "Diario"
+  },
+  'pt-BR': {
+    brand: "Linkest Foundation · Backup",
+    hero_title: "Backup de projetos da Linkest Foundation",
+    hero_subtitle: "Espelho de recuperação de desastres fora do local para toda a organização Linkest-FDT. Se a organização principal falhar, recupere aqui código, Issues, PRs, Discussions, Releases e avisos de segurança.",
+    hero_badge: "Recuperação de desastres · Reserva ativa",
+    overview_title: "Visão geral dos backups",
+    stat_latest: "Último backup", stat_repos: "Repos salvos", stat_frequency: "Frequência", stat_retention: "Cópias retidas",
+    overview_hint: "O download exige login via Cloudflare Access; sem login, os repositórios privados ficam inacessíveis.",
+    timeline_title: "Histórico de instantâneos",
+    loading: "Lendo o estado dos backups…",
+    empty_no_snapshot: "Ainda não há instantâneos; aguardando a primeira execução.",
+    status_unavailable: "Não foi possível ler o estado dos backups. Tente novamente mais tarde.",
+    pill_success: "Sucesso",
+    pick_repo_prompt: "Digite o nome do repositório para baixar (ex.: Origin-Dev):",
+    need_login: "Você precisa entrar primeiro pelo Cloudflare Access.",
+    download_failed: "Falha no download: ",
+    network_error: "Erro de rede: ",
+    git_shallow_done: "Download concluído (instantâneo raso)\nEsta cópia contém apenas o código do dia do backup, sem histórico Git; não é possível reverter para commits antigos.",
+    git_full_done: "Download concluído (histórico completo)\nEsta cópia contém o histórico Git completo; você pode reverter para qualquer commit.",
+    machine_trans_notice: "* Alguns idiomas são traduzidos automaticamente. Correções da comunidade são bem-vindas.",
+    freq_daily: "Diário"
+  },
+  'it-IT': {
+    brand: "Linkest Foundation · Backup",
+    hero_title: "Backup dei progetti di Linkest Foundation",
+    hero_subtitle: "Mirror di disaster recovery fuori sede per l'intera organizzazione Linkest-FDT. Se l'organizzazione principale non riesce, qui puoi ripristinare codice, Issues, PR, Discussions, Releases e avvisi di sicurezza.",
+    hero_badge: "Disaster Recovery · Riserva calda",
+    overview_title: "Panoramica dei backup",
+    stat_latest: "Ultimo backup", stat_repos: "Repo salvati", stat_frequency: "Frequenza", stat_retention: "Copie conservate",
+    overview_hint: "Il download richiede l'accesso tramite Cloudflare Access; senza accesso i repository privati non sono raggiungibili.",
+    timeline_title: "Cronologia degli snapshot",
+    loading: "Lettura dello stato dei backup…",
+    empty_no_snapshot: "Nessuno snapshot ancora; in attesa della prima esecuzione.",
+    status_unavailable: "Impossibile leggere lo stato dei backup. Riprova più tardi.",
+    pill_success: "Successo",
+    pick_repo_prompt: "Inserisci il nome del repository da scaricare (es. Origin-Dev):",
+    need_login: "Devi prima accedere tramite Cloudflare Access.",
+    download_failed: "Download non riuscito: ",
+    network_error: "Errore di rete: ",
+    git_shallow_done: "Download completato (snapshot superficiale)\nQuesta copia contiene solo il codice del giorno del backup, senza cronologia Git; non è possibile tornare a commit precedenti.",
+    git_full_done: "Download completato (cronologia completa)\nQuesta copia contiene la cronologia Git completa; puoi tornare a qualsiasi commit.",
+    machine_trans_notice: "* Alcune lingue sono tradotte automaticamente. Le correzioni della community sono benvenute.",
+    freq_daily: "Giornaliero"
+  },
+  'ko-KR': {
+    brand: "Linkest Foundation · 백업",
+    hero_title: "Linkest Foundation 프로젝트 백업",
+    hero_subtitle: "Linkest-FDT 전체 조직의 오프사이트 재해 복구 미러. 주 조직에 장애가 발생하면 여기서 코드, Issue, PR, Discussions, Releases, 보안 공지를 복구할 수 있습니다.",
+    hero_badge: "재해 복구 · 핫 스탠바이",
+    overview_title: "백업 개요",
+    stat_latest: "최근 백업", stat_repos: "백업된 저장소", stat_frequency: "빈도", stat_retention: "보존 사본",
+    overview_hint: "다운로드에는 Cloudflare Access 로그인이 필요합니다. 로그인 없이는 비공개 저장소에 접근할 수 없습니다.",
+    timeline_title: "스냅샷 기록",
+    loading: "백업 상태를 읽는 중…",
+    empty_no_snapshot: "스냅샷이 아직 없습니다. 첫 백업 실행을 기다리는 중입니다.",
+    status_unavailable: "백업 상태를 읽을 수 없습니다. 나중에 다시 시도해 주세요.",
+    pill_success: "성공",
+    pick_repo_prompt: "다운로드할 저장소 이름을 입력하세요(예: Origin-Dev):",
+    need_login: "먼저 Cloudflare Access로 로그인해야 합니다.",
+    download_failed: "다운로드 실패: ",
+    network_error: "네트워크 오류: ",
+    git_shallow_done: "다운로드 완료(단일 스냅샷)\n이 사본은 백업 당일 코드만 포함하며 Git 기록이 없어 이전 커밋으로 되돌릴 수 없습니다.",
+    git_full_done: "다운로드 완료(전체 기록)\n이 사본은 전체 Git 기록을 포함하며 어떤 커밋으로도 되돌릴 수 있습니다.",
+    machine_trans_notice: "* 일부 언어는 기계 번역으로 제공됩니다. 커뮤니티의 수정을 환영합니다.",
+    freq_daily: "매일"
+  },
+  'pl-PL': {
+    brand: "Linkest Foundation · Kopia",
+    hero_title: "Kopia zapasowa projektów Linkest Foundation",
+    hero_subtitle: "Zewnętrzne lustro odzyskiwania po awarii dla całej organizacji Linkest-FDT. W przypadku awarii głównej organizacji odzyskasz tutaj kod, Issues, PR, Discussions, Releases i ostrzeżenia bezpieczeństwa.",
+    hero_badge: "Odzyskiwanie po awarii · Gorąca rezerwa",
+    overview_title: "Przegląd kopii zapasowych",
+    stat_latest: "Ostatnia kopia", stat_repos: "Zarchiwizowane repo", stat_frequency: "Częstotliwość", stat_retention: "Zachowane kopie",
+    overview_hint: "Pobieranie wymaga logowania przez Cloudflare Access; bez logowania prywatne repozytoria są niedostępne.",
+    timeline_title: "Historia migawek",
+    loading: "Odczytywanie stanu kopii zapasowych…",
+    empty_no_snapshot: "Brak migawek; oczekiwanie na pierwsze uruchomienie kopii.",
+    status_unavailable: "Nie udało się odczytać stanu kopii. Spróbuj później.",
+    pill_success: "Sukces",
+    pick_repo_prompt: "Wpisz nazwę repozytorium do pobrania (np. Origin-Dev):",
+    need_login: "Najpierw zaloguj się przez Cloudflare Access.",
+    download_failed: "Pobieranie nie powiodło się: ",
+    network_error: "Błąd sieci: ",
+    git_shallow_done: "Pobieranie zakończone (płytka migawka)\nTa kopia zawiera tylko kod z dnia backupu, bez historii Git; nie można cofnąć do starszych commitów.",
+    git_full_done: "Pobieranie zakończone (pełna historia)\nTa kopia zawiera pełną historię Git; możesz wrócić do dowolnego commita.",
+    machine_trans_notice: "* Niektóre języki są tłumaczone maszynowo. Poprawki społeczności są mile widziane.",
+    freq_daily: "Codziennie"
+  },
+  'ar-SA': {
+    brand: "Linkest Foundation · النسخ الاحتياطي",
+    hero_title: "نسخ احتياطي لمشاريع Linkest Foundation",
+    hero_subtitle: "مرآة خارجية للتعافي من الكوارث لمنظمة Linkest-FDT بأكملها. عند فشل المنظمة الرئيسية، يمكنك استعادة الكود وIssues وPRs وDiscussions وReleases والتنبيهات الأمنية من هنا.",
+    hero_badge: "التعافي من الكوارث · احتياطي ساخن",
+    overview_title: "نظرة عامة على النسخ الاحتياطي",
+    stat_latest: "آخر نسخة", stat_repos: "المستودعات المنسوخة", stat_frequency: "التكرار", stat_retention: "النسخ المحفوظة",
+    overview_hint: "يتطلب التنزيل تسجيل الدخول عبر Cloudflare Access؛ لا يمكن للزوار غير المسجلين الوصول إلى المستودعات الخاصة.",
+    timeline_title: "سجل اللقطات",
+    loading: "جارٍ قراءة حالة النسخ الاحتياطية…",
+    empty_no_snapshot: "لا توجد لقطات بعد؛ في انتظار التشغيل الأول.",
+    status_unavailable: "تعذّرت قراءة حالة النسخ الاحتياطية. حاول لاحقًا.",
+    pill_success: "نجح",
+    pick_repo_prompt: "أدخل اسم المستودع للتنزيل (مثال: Origin-Dev):",
+    need_login: "يجب تسجيل الدخول عبر Cloudflare Access أولاً.",
+    download_failed: "فشل التنزيل: ",
+    network_error: "خطأ في الشبكة: ",
+    git_shallow_done: "اكتمل التنزيل (لقطة سطحية)\nتحتوي هذه النسخة على كود يوم النسخ الاحتياطي فقط دون سجل Git؛ لا يمكن التراجع إلى commits أقدم.",
+    git_full_done: "اكتمل التنزيل (السجل الكامل)\nتحتوي هذه النسخة على سجل Git الكامل؛ يمكنك التراجع إلى أي commit.",
+    machine_trans_notice: "* بعض اللغات مترجمة آلياً. نرحب بتصحيحات المجتمع.",
+    freq_daily: "يوميًا"
+  }
+};
+
+let typewriterUnused;
+
+function updateURL(langCode) {
+  const url = new URL(window.location);
+  if (langCode === 'en-US') {
+    url.searchParams.delete('lang');
+  } else {
+    url.searchParams.set('lang', langCode);
+  }
+  window.history.replaceState({ lang: langCode }, '', url);
+}
+
+document.getElementById('lang-btn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  document.getElementById('lang-menu').classList.toggle('show');
+});
+
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('lang-menu');
+  const btn = document.getElementById('lang-btn');
+  if (menu.classList.contains('show') && !btn.contains(e.target) && !menu.contains(e.target)) {
+    menu.classList.remove('show');
+  }
+});
+
+function t(key) {
+  const lang = document.documentElement.getAttribute('data-lang') || 'en-US';
+  const dict = Object.assign({}, i18n['en-US'], i18n[lang] || {});
+  return dict[key] !== undefined ? dict[key] : i18n['en-US'][key] || key;
+}
+
+function setLanguage(langCode, updateUrl = true) {
+  document.cookie = `linkest_lang=${langCode}; path=/; max-age=31536000`;
+
+  const langConfig = languages.find(l => l.code === langCode) || languages[0];
+  const dict = Object.assign({}, i18n['en-US'], i18n[langCode] || {});
+
+  document.documentElement.setAttribute('dir', langConfig.rtl ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', langCode);
+  document.documentElement.setAttribute('data-lang', langCode);
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+
+  const machineNotice = document.getElementById('machine-notice');
+  if (langConfig.isMachine) {
+    machineNotice.style.display = 'block';
+  } else {
+    machineNotice.style.display = 'none';
+  }
+
+  if (updateUrl) updateURL(langCode);
+  renderMenu(langCode);
+  document.getElementById('lang-menu').classList.remove('show');
+
+  // Re-render any already-loaded dynamic rows so their labels follow the language
+  if (window._lastStatus) renderTimeline(window._lastStatus);
+  else document.getElementById('stat-frequency').textContent = t('freq_daily');
+}
+
+function renderMenu(currentLang) {
+  const menu = document.getElementById('lang-menu');
+  menu.innerHTML = '';
+  languages.forEach(lang => {
+    const a = document.createElement('a');
+    a.innerHTML = lang.name + (lang.isMachine ? '<span class="machine-ast">*</span>' : '');
+
+    if (lang.code === currentLang) {
+      a.style.color = 'var(--brand-deep)';
+      a.style.backgroundColor = 'var(--brand-soft)';
+    }
+
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setLanguage(lang.code);
+    });
+
+    menu.appendChild(a);
+  });
+}
+
+function initLanguage() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlLang = urlParams.get('lang');
+  if (urlLang && languages.some(l => l.code === urlLang)) {
+    return urlLang;
+  }
+
+  const match = document.cookie.match(/(^| )linkest_lang=([^;]+)/);
+  if (match) return match[2];
+
+  const browserLang = navigator.language || navigator.userLanguage;
+  const matchedLang = languages.find(l => browserLang.startsWith(l.code.split('-')[0]));
+  return matchedLang ? matchedLang.code : 'en-US';
+}
+
+/* ============================================================
+   3DS floating blocks
+   ============================================================ */
+(function () {
+  const layer = document.getElementById('blocks');
+  const COUNT = 28;
+  const colors = ['var(--block-blue)', 'var(--block-yellow)', 'var(--block-white)'];
+  for (let i = 0; i < COUNT; i++) {
+    const b = document.createElement('div');
+    b.className = 'block';
+    const size = 8 + Math.random() * 18;
+    const left = Math.random() * 100;
+    const duration = 14 + Math.random() * 18;
+    const drift = (Math.random() - 0.5) * 80;
+    const peak = 0.15 + Math.random() * 0.25;
+    const delay = -Math.random() * duration;
+    b.style.width = size + 'px';
+    b.style.height = size + 'px';
+    b.style.left = left + '%';
+    b.style.background = colors[Math.floor(Math.random() * colors.length)];
+    b.style.animationDuration = duration + 's';
+    b.style.animationDelay = delay + 's';
+    b.style.setProperty('--drift', drift + 'px');
+    b.style.setProperty('--peak', peak);
+    layer.appendChild(b);
+  }
+})();
+
+function fmtTime(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  const lang = document.documentElement.getAttribute('data-lang') || 'en-US';
+  return d.toLocaleString(lang, { hour12: false });
+}
+
+function renderTimeline(data) {
+  window._lastStatus = data;
+  const tl = document.getElementById('timeline');
+
+  document.getElementById('stat-latest').textContent = fmtTime(data.backup?.latest_at);
+  document.getElementById('stat-repos').textContent = data.backup?.repo_total ?? '—';
+  document.getElementById('stat-frequency').textContent = data.schedule?.frequency === 'daily' ? t('freq_daily') : (data.schedule?.frequency || t('freq_daily'));
+  document.getElementById('stat-retention').textContent = data.backup?.retention ?? 3;
+
+  const tail = data.history_tail || [];
+  if (!tail.length) {
+    tl.innerHTML = '<div class="empty">' + t('empty_no_snapshot') + '</div>';
+    return;
+  }
+
+  tl.innerHTML = '';
+  tail.forEach((h) => {
+    const row = document.createElement('div');
+    row.className = 'snapshot';
+    const ok = h.status === 'success';
+    row.innerHTML = `
+      <div>
+        <div class="when">${fmtTime(h.finished_at || h.published_at)}</div>
+        <div class="ver">${h.versionId}</div>
+      </div>
+      <span class="pill ${ok ? 'ok' : 'warn'}">${ok ? t('pill_success') : h.status}</span>
+      <button class="btn" data-version="${h.versionId}">${t('pick_repo_prompt')}</button>
+    `;
+    row.querySelector('button').addEventListener('click', () => pickRepo(h.versionId));
+    tl.appendChild(row);
+  });
+}
+
+async function loadStatus() {
+  const tl = document.getElementById('timeline');
+  try {
+    const res = await fetch(API_BASE + '/status');
+    if (!res.ok) throw new Error('status ' + res.status);
+    const data = await res.json();
+    renderTimeline(data);
+  } catch (err) {
+    tl.innerHTML = '<div class="empty">' + t('status_unavailable') + '</div>';
+  }
+}
+
+// Choose which repository to download (public page does not expose the repo list)
+function pickRepo(versionId) {
+  const repo = window.prompt(t('pick_repo_prompt'));
+  if (!repo || !repo.trim()) return;
+  download(versionId, repo.trim());
+}
+
+async function download(versionId, repo) {
+  try {
+    const res = await fetch(API_BASE + '/download', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ versionId, repo }),
+    });
+    if (res.status === 401) {
+      alert(t('need_login'));
+      return;
+    }
+    if (!res.ok) {
+      const e = await res.json().catch(() => ({}));
+      alert(t('download_failed') + (e.error || res.status));
+      return;
+    }
+    // Trigger browser save of tar.gz
+    const blob = await res.blob();
+    const cd = res.headers.get('Content-Disposition') || '';
+    const m = cd.match(/filename="?([^"]+)"?/);
+    const name = m ? m[1] : `${repo}.tar.gz`;
+    const gitMode = res.headers.get('X-Kernel-Git-Mode') || 'unknown';
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+
+    // State the git mode explicitly: full = full history, roll back to any commit;
+    // shallow = snapshot of the backup day only
+    if (gitMode === 'shallow') {
+      alert(t('git_shallow_done'));
+    } else if (gitMode === 'full') {
+      alert(t('git_full_done'));
+    }
+  } catch (err) {
+    alert(t('network_error') + err.message);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const initialLang = initLanguage();
+  setLanguage(initialLang, false);
+  loadStatus();
+});
+</script>
+
+<!-- Machine-translation notice -->
+<div class="footer-notice" id="machine-notice" style="display:none">
+  <span class="ast">*</span> <span data-i18n="machine_trans_notice"></span>
+</div>
+
+</body>
+</html>
