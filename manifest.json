@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-29T15:34:51Z",
+  "schedule": {
+    "frequency": "daily",
+    "cron": "0 2 * * *",
+    "interval_hours": 24
+  },
+  "backup": {
+    "latest_at": "2026-11-29T15:34:51Z",
+    "repo_total": 18,
+    "status": "success",
+    "retention": 3
+  },
+  "history_tail": [
+    {
+      "versionId": "v20261129T153451Z",
+      "finished_at": "2026-11-29T15:34:51Z",
+      "status": "success"
+    }
+  ]
+}
