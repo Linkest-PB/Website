@@ -494,8 +494,14 @@ html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
     </p>
     <span class="badge" data-i18n="hero_badge">Disaster Recovery · Warm Standby</span>
     <div class="hero-actions">
-      <a class="btn" href="https://dash.cloudflare.com" target="_blank" rel="noopener" data-i18n="open_console">Open Console</a>
+      <a class="btn" href="mailto:kernel@linkest.org" data-i18n="request_recovery">Request Recovery</a>
     </div>
+    <p class="subtitle recovery-note" data-i18n="recovery_note">
+      Recovery is granted by request only. Email kernel@linkest.org; after identity
+      and authorization are verified, an administrator will provide the requested
+      backup file directly (as an email attachment for smaller files, or via cloud
+      storage for larger ones).
+    </p>
   </header>
 
   <!-- Public overview (read-only public manifest, no private data) -->
@@ -507,7 +513,7 @@ html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
       <div class="stat"><div class="num" id="stat-frequency" data-i18n="freq_daily">Daily</div><div class="lbl" data-i18n="stat_frequency">Frequency</div></div>
       <div class="stat"><div class="num" id="stat-retention">3</div><div class="lbl" data-i18n="stat_retention">Retained copies</div></div>
     </div>
-    <p class="hint" data-i18n="overview_hint">Download requires Cloudflare Access sign-in; unauthenticated visitors cannot reach private repository content.</p>
+    <p class="hint" data-i18n="overview_hint">This public page shows only backup overview and snapshot history; private repository content is not listed here. To recover a snapshot, request it by email.</p>
   </section>
 
   <!-- Snapshot history (last 3) -->
@@ -534,11 +540,6 @@ html[dir="rtl"] .dropdown-content { right: auto; left: 0; }
 </main>
 
 <script>
-// API base: same-origin uses /status, /download; local dev can point at the Worker preview
-const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-  ? 'http://localhost:8787'
-  : '';
-
 /* ============================================================
    i18n — 13 languages, copied from the reference landing mechanism
    ============================================================ */
@@ -566,21 +567,16 @@ const i18n = {
     hero_badge: "Disaster Recovery · Warm Standby",
     overview_title: "Backup Overview",
     stat_latest: "Latest backup", stat_repos: "Repos backed up", stat_frequency: "Frequency", stat_retention: "Retained copies",
-    overview_hint: "Download requires Cloudflare Access sign-in; unauthenticated visitors cannot reach private repository content.",
+    overview_hint: "This public page shows only backup overview and snapshot history; private repository content is not listed here. To recover a backup, request it by email.",
     timeline_title: "Snapshot History",
     loading: "Reading backup status…",
     empty_no_snapshot: "No snapshots yet; waiting for the first backup run.",
     status_unavailable: "Unable to read backup status. Please try again later.",
     pill_success: "Success",
-    pick_repo_prompt: "Enter the repository name to download (e.g. Origin-Dev):",
-    need_login: "You must sign in through Cloudflare Access first.",
-    download_failed: "Download failed: ",
-    network_error: "Network error: ",
-    git_shallow_done: "Download complete (shallow snapshot)\nThis copy only contains the code from the backup day, with no Git history; you cannot roll back to older commits.",
-    git_full_done: "Download complete (full history)\nThis copy contains the full Git history; you can roll back to any commit.",
     machine_trans_notice: "",
     freq_daily: "Daily",
-    open_console: "Open Console",
+    request_recovery: "Request Recovery",
+    recovery_note: "Recovery is granted by request only. Email kernel@linkest.org; after identity and authorization are verified, an administrator will provide the requested backup file directly (as an email attachment for smaller files, or via cloud storage for larger ones).",
     cannot_title: "Not Covered by Backup · Keep These Yourself",
     cannot_intro: "The platform does not expose these values, or they are shown only once at creation. The mirror cannot store them — keep your own secure copy.",
     cannot_note: "If any of the items above are lost, the disaster mirror cannot restore them. Rotate or reissue through the provider before they expire, and store them in your password manager or sealed vault.",
@@ -601,21 +597,16 @@ const i18n = {
     hero_badge: "异地灾备 · 热备",
     overview_title: "备份概览",
     stat_latest: "最近备份", stat_repos: "已备份仓库", stat_frequency: "备份频率", stat_retention: "保留份数",
-    overview_hint: "下载需经 Cloudflare Access 登录；未登录者无法获取私有仓库内容。",
+    overview_hint: "本公开页面仅展示备份概览与快照历史，不列出私有仓库内容。如需恢复备份，请发邮件申请。",
     timeline_title: "快照历史",
     loading: "正在读取备份状态…",
     empty_no_snapshot: "暂无快照，等待首次备份运行。",
     status_unavailable: "无法读取备份状态。请稍后再试。",
     pill_success: "成功",
-    pick_repo_prompt: "请输入要下载的仓库名（例如 Origin-Dev）：",
-    need_login: "需要先通过 Cloudflare Access 登录。",
-    download_failed: "下载失败：",
-    network_error: "网络错误：",
-    git_shallow_done: "下载完成（浅快照 shallow）\n这份只含备份当天代码，不含 Git 历史，无法回滚到旧 commit。",
-    git_full_done: "下载完成（全量历史 full）\n这份含完整 Git 历史，可回滚到任意 commit。",
     machine_trans_notice: "",
     freq_daily: "每日",
-    open_console: "前往控制台",
+    request_recovery: "申请恢复",
+    recovery_note: "恢复仅按申请提供。请发邮件至 kernel@linkest.org；身份与授权核验通过后，管理员会直接提供所需备份文件（较小的作为邮件附件，较大的通过网盘提供）。",
     cannot_title: "无法自动备份 · 请自行妥善保管",
     cannot_intro: "平台不提供这些值的读取接口，或它们只在创建时显示一次。灾备镜像无法保存，请你自己安全留存。",
     cannot_note: "以上任何一项一旦丢失，灾备镜像都无法恢复。请在过期前通过提供方轮换或重新签发，并存进你自己的密码管理器或密封保险库。",
@@ -636,21 +627,16 @@ const i18n = {
     hero_badge: "異地災備 · 熱備",
     overview_title: "備份概覽",
     stat_latest: "最近備份", stat_repos: "已備份倉庫", stat_frequency: "備份頻率", stat_retention: "保留份數",
-    overview_hint: "下載需經 Cloudflare Access 登入；未登入者無法取得私有倉庫內容。",
+    overview_hint: "本公開頁面僅展示備份概覽與快照歷史，不列出私有倉庫內容。如需恢復備份，請發郵件申請。",
     timeline_title: "快照歷史",
     loading: "正在讀取備份狀態…",
     empty_no_snapshot: "暫無快照，等待首次備份運行。",
     status_unavailable: "無法讀取備份狀態。請稍後再試。",
     pill_success: "成功",
-    pick_repo_prompt: "請輸入要下載的倉庫名（例如 Origin-Dev）：",
-    need_login: "需要先透過 Cloudflare Access 登入。",
-    download_failed: "下載失敗：",
-    network_error: "網路錯誤：",
-    git_shallow_done: "下載完成（淺快照 shallow）\n這份只含備份當天程式碼，不含 Git 歷史，無法回滾到舊 commit。",
-    git_full_done: "下載完成（全量歷史 full）\n這份含完整 Git 歷史，可回滾到任意 commit。",
     machine_trans_notice: "",
     freq_daily: "每日",
-    open_console: "前往主控台",
+    request_recovery: "申請恢復",
+    recovery_note: "恢復僅按申請提供。請發郵件至 kernel@linkest.org；身份與授權核驗通過後，管理員會直接提供所需備份檔案（較小的作為郵件附件，較大的透過網盤提供）。",
     cannot_title: "無法自動備份 · 請自行妥善保管",
     cannot_intro: "平台不提供這些值的讀取介面，或它們只在建立時顯示一次。災備鏡像無法保存，請你自己安全留存。",
     cannot_note: "以上任何一項一旦遺失，災備鏡像都無法恢復。請在過期前透過提供方輪換或重新簽發，並存進你自己的密碼管理器或密封保險庫。",
@@ -671,21 +657,16 @@ const i18n = {
     hero_badge: "災害復旧 · ホットスタンバイ",
     overview_title: "バックアップ概要",
     stat_latest: "最新バックアップ", stat_repos: "バックアップ済みリポジトリ", stat_frequency: "頻度", stat_retention: "保持コピー数",
-    overview_hint: "ダウンロードには Cloudflare Access へのサインインが必要です。未認証ではプライベートリポジトリにアクセスできません。",
+    overview_hint: "この公開ページはバックアップ概要とスナップショット履歴のみを表示し、プライベートリポジトリの内容はここに一覧しません。バックアップの復元はメールでお申し込みください。",
     timeline_title: "スナップショット履歴",
     loading: "バックアップ状況を読み込み中…",
     empty_no_snapshot: "スナップショットがありません。初回バックアップの実行を待っています。",
     status_unavailable: "バックアップ状況を読み込めません。後でもう一度お試しください。",
     pill_success: "成功",
-    pick_repo_prompt: "ダウンロードするリポジトリ名を入力してください（例: Origin-Dev）：",
-    need_login: "まず Cloudflare Access でサインインしてください。",
-    download_failed: "ダウンロード失敗：",
-    network_error: "ネットワークエラー：",
-    git_shallow_done: "ダウンロード完了（浅いスナップショット shallow）\nこのコピーはバックアップ当日のコードのみで、Git 履歴を含まず、過去のコミットへ巻き戻せません。",
-    git_full_done: "ダウンロード完了（全履歴 full）\nこのコピーは完全な Git 履歴を含み、任意のコミットへ巻き戻せます。",
     machine_trans_notice: "* 一部の言語は機械翻訳によって提供されています。コミュニティによる修正を歓迎します。",
     freq_daily: "毎日",
-    open_console: "コンソールを開く",
+    request_recovery: "復元を申し込む",
+    recovery_note: "復元は申請に基づいてのみ提供します。kernel@linkest.org までメールでご連絡ください。本人確認と権限確認の後、管理者が必要なバックアップファイルを直接お渡しします（小さいものはメール添付、大きいものはクラウドストレージ経由）。",
     cannot_title: "バックアップ対象外 · 各自で保管してください",
     cannot_intro: "これらの値はプラットフォームが読み取りを許可していないか、作成時に一度だけ表示されます。ミラーには保存できないため、安全に各自で保管してください。",
     cannot_note: "上記のいずれかを失うと、災害ミラーからは復元できません。期限前に提供元でローテーションまたは再発行し、各自のパスワードマネージャーや封印された保管庫に保存してください。",
@@ -706,21 +687,16 @@ const i18n = {
     hero_badge: "Аварийное восстановление · Горячий резерв",
     overview_title: "Обзор резервных копий",
     stat_latest: "Последняя копия", stat_repos: "Скопировано репозиториев", stat_frequency: "Частота", stat_retention: "Хранится копий",
-    overview_hint: "Для скачивания нужен вход через Cloudflare Access; без входа приватные репозитории недоступны.",
+    overview_hint: "Эта публичная страница показывает только обзор резервных копий и историю снимков; содержимое приватных репозиториев здесь не перечислено. Для восстановления напишите по электронной почте.",
     timeline_title: "История снимков",
     loading: "Чтение статуса резервных копий…",
     empty_no_snapshot: "Снимков пока нет; ожидается первый запуск резервного копирования.",
     status_unavailable: "Не удалось прочитать статус. Попробуйте позже.",
     pill_success: "Успешно",
-    pick_repo_prompt: "Введите имя репозитория для скачивания (например, Origin-Dev):",
-    need_login: "Сначала выполните вход через Cloudflare Access.",
-    download_failed: "Ошибка скачивания: ",
-    network_error: "Сетевая ошибка: ",
-    git_shallow_done: "Скачивание завершено (мелкий снимок)\nЭта копия содержит только код за день резервной копии, без истории Git; откат к старым коммитам невозможен.",
-    git_full_done: "Скачивание завершено (полная история)\nЭта копия содержит полную историю Git; можно откатиться к любому коммиту.",
     machine_trans_notice: "* Некоторые языки предоставлены машинным переводом. Мы приветствуем исправления от сообщества.",
     freq_daily: "Ежедневно",
-    open_console: "Открыть консоль",
+    request_recovery: "Запросить восстановление",
+    recovery_note: "Восстановление предоставляется только по заявке. Напишите на kernel@linkest.org; после проверки личности и прав администратор передаст нужный файл резервной копии напрямую (вложением для небольших файлов или через облачное хранилище для крупных).",
     cannot_title: "Не входит в резервную копию · храните сами",
     cannot_intro: "Платформа не отдаёт эти значения или показывает их только один раз при создании. Зеркало не может их сохранить — храните собственную защищённую копию.",
     cannot_note: "Если что-то из перечисленного потеряно, зеркало не восстановит это. Ротируйте или перевыпускайте через провайдера до истечения срока и храните в своём менеджере паролей или запечатанном хранилище.",
@@ -741,21 +717,16 @@ const i18n = {
     hero_badge: "Disaster Recovery · Warmstandby",
     overview_title: "Backup-Übersicht",
     stat_latest: "Letztes Backup", stat_repos: "Gesicherte Repos", stat_frequency: "Häufigkeit", stat_retention: "Aufbewahrte Kopien",
-    overview_hint: "Der Download erfordert die Anmeldung über Cloudflare Access; ohne Anmeldung sind private Repos nicht erreichbar.",
+    overview_hint: "Diese öffentliche Seite zeigt nur die Backup-Übersicht und den Schnappschuss-Verlauf; Inhalte privater Repositories werden hier nicht aufgelistet. Für eine Wiederherstellung bitten Sie per E-Mail.",
     timeline_title: "Schnappschuss-Verlauf",
     loading: "Backup-Status wird gelesen…",
     empty_no_snapshot: "Noch keine Schnappschüsse; der erste Backup-Lauf wird erwartet.",
     status_unavailable: "Backup-Status kann nicht gelesen werden. Bitte später erneut versuchen.",
     pill_success: "Erfolg",
-    pick_repo_prompt: "Geben Sie den Repository-Namen zum Download ein (z. B. Origin-Dev):",
-    need_login: "Sie müssen sich zuerst über Cloudflare Access anmelden.",
-    download_failed: "Download fehlgeschlagen: ",
-    network_error: "Netzwerkfehler: ",
-    git_shallow_done: "Download abgeschlossen (flacher Schnappschuss)\nDiese Kopie enthält nur den Code des Backup-Tags, keine Git-Historie; ein Rollback auf ältere Commits ist nicht möglich.",
-    git_full_done: "Download abgeschlossen (vollständige Historie)\nDiese Kopie enthält die vollständige Git-Historie; Sie können zu jedem Commit zurückkehren.",
     machine_trans_notice: "* Einige Sprachen werden maschinell übersetzt. Korrekturen aus der Community sind willkommen.",
     freq_daily: "Täglich",
-    open_console: "Konsole öffnen",
+    request_recovery: "Wiederherstellung anfragen",
+    recovery_note: "Wiederherstellung erfolgt nur auf Anfrage. Schreiben Sie an kernel@linkest.org; nach Identitäts- und Berechtigungsprüfung stellt ein Administrator die gewünschte Backup-Datei direkt bereit (als E-Mail-Anhang bei kleineren Dateien oder über Cloud-Speicher bei größeren).",
     cannot_title: "Nicht im Backup · selbst aufbewahren",
     cannot_intro: "Die Plattform gibt diese Werte nicht preis oder zeigt sie nur einmal bei der Erstellung. Das Mirror kann sie nicht speichern — bewahren Sie eine eigene sichere Kopie auf.",
     cannot_note: "Wenn eines der oben genannten Elemente verloren geht, kann das Disaster-Mirror es nicht wiederherstellen. Rotieren oder erneuern Sie es vor Ablauf über den Anbieter und speichern Sie es in Ihrem Passwort-Manager oder verschlossenen Tresor.",
@@ -776,21 +747,16 @@ const i18n = {
     hero_badge: "Reprise après sinistre · Secours chaud",
     overview_title: "Aperçu des sauvegardes",
     stat_latest: "Dernière sauvegarde", stat_repos: "Dépôts sauvegardés", stat_frequency: "Fréquence", stat_retention: "Copies conservées",
-    overview_hint: "Le téléchargement nécessite une connexion via Cloudflare Access ; sans connexion, les dépôts privés sont inaccessibles.",
+    overview_hint: "Cette page publique affiche uniquement l'aperçu des sauvegardes et l'historique des instantanés ; le contenu des dépôts privés n'y est pas listé. Pour restaurer une sauvegarde, faites une demande par e-mail.",
     timeline_title: "Historique des instantanés",
     loading: "Lecture de l'état des sauvegardes…",
     empty_no_snapshot: "Aucun instantané pour l'instant ; attente de la première exécution.",
     status_unavailable: "Impossible de lire l'état des sauvegardes. Réessayez plus tard.",
     pill_success: "Succès",
-    pick_repo_prompt: "Entrez le nom du dépôt à télécharger (ex. Origin-Dev) :",
-    need_login: "Vous devez d'abord vous connecter via Cloudflare Access.",
-    download_failed: "Échec du téléchargement : ",
-    network_error: "Erreur réseau : ",
-    git_shallow_done: "Téléchargement terminé (instantané superficiel)\nCette copie ne contient que le code du jour de la sauvegarde, sans historique Git ; impossible de revenir à d'anciens commits.",
-    git_full_done: "Téléchargement terminé (historique complet)\nCette copie contient l'historique Git complet ; vous pouvez revenir à n'importe quel commit.",
     machine_trans_notice: "* Certaines langues sont traduites automatiquement. Les corrections de la communauté sont les bienvenues.",
     freq_daily: "Quotidien",
-    open_console: "Ouvrir la console",
+    request_recovery: "Demander une restauration",
+    recovery_note: "La restauration est accordée sur demande uniquement. Écrivez à kernel@linkest.org ; après vérification de l'identité et des autorisations, un administrateur fournira directement le fichier de sauvegarde demandé (en pièce jointe pour les petits fichiers, ou via un stockage cloud pour les plus volumineux).",
     cannot_title: "Non sauvegardé · à conserver vous-même",
     cannot_intro: "La plateforme n'expose pas ces valeurs, ou elles ne sont affichées qu'une seule fois à la création. Le miroir ne peut pas les stocker — gardez votre propre copie sécurisée.",
     cannot_note: "Si l'un des éléments ci-dessus est perdu, le miroir de reprise ne pourra pas le restaurer. Faites tourner ou renouvelez-le via le fournisseur avant expiration, et stockez-le dans votre gestionnaire de mots de passe ou un coffre scellé.",
@@ -811,21 +777,16 @@ const i18n = {
     hero_badge: "Recuperación ante desastres · Reserva activa",
     overview_title: "Resumen de copias de seguridad",
     stat_latest: "Última copia", stat_repos: "Repos respaldados", stat_frequency: "Frecuencia", stat_retention: "Copias retenidas",
-    overview_hint: "La descarga requiere iniciar sesión con Cloudflare Access; sin sesión no se accede a los repositorios privados.",
+    overview_hint: "Esta página pública muestra solo el resumen de copias y el historial de instantáneas; el contenido de los repositorios privados no se lista aquí. Para recuperar una copia, solicítelo por correo.",
     timeline_title: "Historial de instantáneas",
     loading: "Leyendo el estado de las copias…",
     empty_no_snapshot: "Aún no hay instantáneas; se espera la primera ejecución.",
     status_unavailable: "No se puede leer el estado de las copias. Inténtelo más tarde.",
     pill_success: "Éxito",
-    pick_repo_prompt: "Introduce el nombre del repositorio a descargar (p. ej. Origin-Dev):",
-    need_login: "Primero debes iniciar sesión a través de Cloudflare Access.",
-    download_failed: "Error de descarga: ",
-    network_error: "Error de red: ",
-    git_shallow_done: "Descarga completada (instantánea superficial)\nEsta copia solo contiene el código del día de la copia, sin historial Git; no se puede revertir a commits antiguos.",
-    git_full_done: "Descarga completada (historial completo)\nEsta copia contiene el historial Git completo; puedes revertir a cualquier commit.",
     machine_trans_notice: "* Algunos idiomas están traducidos automáticamente. Se agradecen las correcciones de la comunidad.",
     freq_daily: "Diario",
-    open_console: "Abrir consola",
+    request_recovery: "Solicitar recuperación",
+    recovery_note: "La recuperación se concede solo bajo petición. Escriba a kernel@linkest.org; tras verificar identidad y permisos, un administrador entregará directamente el archivo de copia solicitado (adjunto por correo para archivos pequeños, o mediante almacenamiento en la nube para los grandes).",
     cannot_title: "No está en la copia · guárdelo tú mismo",
     cannot_intro: "La plataforma no expone estos valores, o solo se muestran una vez al crearlos. El espejo no puede guardarlos: mantén tu propia copia segura.",
     cannot_note: "Si se pierde alguno de los elementos anteriores, el espejo de recuperación no podrá restaurarlo. Rótalo o expídelo de nuevo mediante el proveedor antes de que caduque, y guárdalo en tu gestor de contraseñas o caja sellada.",
@@ -846,21 +807,16 @@ const i18n = {
     hero_badge: "Recuperação de desastres · Reserva ativa",
     overview_title: "Visão geral dos backups",
     stat_latest: "Último backup", stat_repos: "Repos salvos", stat_frequency: "Frequência", stat_retention: "Cópias retidas",
-    overview_hint: "O download exige login via Cloudflare Access; sem login, os repositórios privados ficam inacessíveis.",
+    overview_hint: "Esta página pública mostra apenas o resumo dos backups e o histórico de instantâneos; o conteúdo dos repositórios privados não é listado aqui. Para recuperar um backup, solicite por e-mail.",
     timeline_title: "Histórico de instantâneos",
     loading: "Lendo o estado dos backups…",
     empty_no_snapshot: "Ainda não há instantâneos; aguardando a primeira execução.",
     status_unavailable: "Não foi possível ler o estado dos backups. Tente novamente mais tarde.",
     pill_success: "Sucesso",
-    pick_repo_prompt: "Digite o nome do repositório para baixar (ex.: Origin-Dev):",
-    need_login: "Você precisa entrar primeiro pelo Cloudflare Access.",
-    download_failed: "Falha no download: ",
-    network_error: "Erro de rede: ",
-    git_shallow_done: "Download concluído (instantâneo raso)\nEsta cópia contém apenas o código do dia do backup, sem histórico Git; não é possível reverter para commits antigos.",
-    git_full_done: "Download concluído (histórico completo)\nEsta cópia contém o histórico Git completo; você pode reverter para qualquer commit.",
     machine_trans_notice: "* Alguns idiomas são traduzidos automaticamente. Correções da comunidade são bem-vindas.",
     freq_daily: "Diário",
-    open_console: "Abrir console",
+    request_recovery: "Solicitar recuperação",
+    recovery_note: "A recuperação é concedida apenas mediante solicitação. Escreva para kernel@linkest.org; após verificar identidade e autorização, um administrador fornecerá diretamente o arquivo de backup solicitado (em anexo por e-mail para arquivos menores, ou por armazenamento em nuvem para os maiores).",
     cannot_title: "Não está no backup · guarde você mesmo",
     cannot_intro: "A plataforma não expõe esses valores, ou eles são mostrados apenas uma vez na criação. O espelho não pode armazená-los — mantenha sua própria cópia segura.",
     cannot_note: "Se qualquer item acima for perdido, o espelho de desastre não poderá restaurá-lo. Gire ou reemita pelo provedor antes de expirar e armazene no seu gerenciador de senhas ou cofre selado.",
@@ -881,21 +837,16 @@ const i18n = {
     hero_badge: "Disaster Recovery · Riserva calda",
     overview_title: "Panoramica dei backup",
     stat_latest: "Ultimo backup", stat_repos: "Repo salvati", stat_frequency: "Frequenza", stat_retention: "Copie conservate",
-    overview_hint: "Il download richiede l'accesso tramite Cloudflare Access; senza accesso i repository privati non sono raggiungibili.",
+    overview_hint: "Questa pagina pubblica mostra solo il riepilogo dei backup e la cronologia degli snapshot; il contenuto dei repository privati non è elencato qui. Per ripristinare un backup, fai richiesta via e-mail.",
     timeline_title: "Cronologia degli snapshot",
     loading: "Lettura dello stato dei backup…",
     empty_no_snapshot: "Nessuno snapshot ancora; in attesa della prima esecuzione.",
     status_unavailable: "Impossibile leggere lo stato dei backup. Riprova più tardi.",
     pill_success: "Successo",
-    pick_repo_prompt: "Inserisci il nome del repository da scaricare (es. Origin-Dev):",
-    need_login: "Devi prima accedere tramite Cloudflare Access.",
-    download_failed: "Download non riuscito: ",
-    network_error: "Errore di rete: ",
-    git_shallow_done: "Download completato (snapshot superficiale)\nQuesta copia contiene solo il codice del giorno del backup, senza cronologia Git; non è possibile tornare a commit precedenti.",
-    git_full_done: "Download completato (cronologia completa)\nQuesta copia contiene la cronologia Git completa; puoi tornare a qualsiasi commit.",
     machine_trans_notice: "* Alcune lingue sono tradotte automaticamente. Le correzioni della community sono benvenute.",
     freq_daily: "Giornaliero",
-    open_console: "Apri console",
+    request_recovery: "Richiedi ripristino",
+    recovery_note: "Il ripristino viene concesso solo su richiesta. Scrivi a kernel@linkest.org; dopo la verifica di identità e autorizzazione, un amministratore fornirà direttamente il file di backup richiesto (in allegato per i file piccoli, o tramite archiviazione cloud per quelli grandi).",
     cannot_title: "Non nel backup · conservalo tu stesso",
     cannot_intro: "La piattaforma non espone questi valori, oppure vengono mostrati una sola volta alla creazione. Il mirror non può archiviarli: mantieni una tua copia sicura.",
     cannot_note: "Se uno degli elementi sopra va perso, il mirror di disaster recovery non può ripristinarlo. Ruota o riemettilo tramite il fornitore prima della scadenza e conservalo nel tuo gestore password o cassaforte sigillata.",
@@ -916,21 +867,16 @@ const i18n = {
     hero_badge: "재해 복구 · 핫 스탠바이",
     overview_title: "백업 개요",
     stat_latest: "최근 백업", stat_repos: "백업된 저장소", stat_frequency: "빈도", stat_retention: "보존 사본",
-    overview_hint: "다운로드에는 Cloudflare Access 로그인이 필요합니다. 로그인 없이는 비공개 저장소에 접근할 수 없습니다.",
+    overview_hint: "이 공개 페이지는 백업 개요와 스냅샷 기록만 보여주며 비공개 저장소 내용은 여기에 나열하지 않습니다. 백업 복구는 이메일로 신청해 주세요.",
     timeline_title: "스냅샷 기록",
     loading: "백업 상태를 읽는 중…",
     empty_no_snapshot: "스냅샷이 아직 없습니다. 첫 백업 실행을 기다리는 중입니다.",
     status_unavailable: "백업 상태를 읽을 수 없습니다. 나중에 다시 시도해 주세요.",
     pill_success: "성공",
-    pick_repo_prompt: "다운로드할 저장소 이름을 입력하세요(예: Origin-Dev):",
-    need_login: "먼저 Cloudflare Access로 로그인해야 합니다.",
-    download_failed: "다운로드 실패: ",
-    network_error: "네트워크 오류: ",
-    git_shallow_done: "다운로드 완료(단일 스냅샷)\n이 사본은 백업 당일 코드만 포함하며 Git 기록이 없어 이전 커밋으로 되돌릴 수 없습니다.",
-    git_full_done: "다운로드 완료(전체 기록)\n이 사본은 전체 Git 기록을 포함하며 어떤 커밋으로도 되돌릴 수 있습니다.",
     machine_trans_notice: "* 일부 언어는 기계 번역으로 제공됩니다. 커뮤니티의 수정을 환영합니다.",
     freq_daily: "매일",
-    open_console: "콘솔 열기",
+    request_recovery: "복구 신청",
+    recovery_note: "복구는 요청에 따라서만 제공됩니다. kernel@linkest.org로 이메일을 보내 주세요. 신원과 권한을 확인한 후 관리자가 요청한 백업 파일을 직접 제공합니다(작은 파일은 이메일 첨부, 큰 파일은 클라우드 스토리지로).",
     cannot_title: "백업 대상 아님 · 직접 보관하세요",
     cannot_intro: "플랫폼이 이 값을 노출하지 않거나 생성 시 한 번만 보여줍니다. 미러가 저장할 수 없으므로 직접 안전한 사본을 보관하세요.",
     cannot_note: "위 항목 중 하나라도 잃으면 재해 미러로 복구할 수 없습니다. 만료 전에 제공자를 통해 순환 또는 재발급하고 비밀번호 관리자나 봉인 금고에 보관하세요.",
@@ -951,21 +897,16 @@ const i18n = {
     hero_badge: "Odzyskiwanie po awarii · Gorąca rezerwa",
     overview_title: "Przegląd kopii zapasowych",
     stat_latest: "Ostatnia kopia", stat_repos: "Zarchiwizowane repo", stat_frequency: "Częstotliwość", stat_retention: "Zachowane kopie",
-    overview_hint: "Pobieranie wymaga logowania przez Cloudflare Access; bez logowania prywatne repozytoria są niedostępne.",
+    overview_hint: "Ta publiczna strona pokazuje tylko przegląd kopii zapasowych i historię migawek; zawartość prywatnych repozytoriów nie jest tu wymieniona. Aby odzyskać kopię, złóż wniosek e-mailem.",
     timeline_title: "Historia migawek",
     loading: "Odczytywanie stanu kopii zapasowych…",
     empty_no_snapshot: "Brak migawek; oczekiwanie na pierwsze uruchomienie kopii.",
     status_unavailable: "Nie udało się odczytać stanu kopii. Spróbuj później.",
     pill_success: "Sukces",
-    pick_repo_prompt: "Wpisz nazwę repozytorium do pobrania (np. Origin-Dev):",
-    need_login: "Najpierw zaloguj się przez Cloudflare Access.",
-    download_failed: "Pobieranie nie powiodło się: ",
-    network_error: "Błąd sieci: ",
-    git_shallow_done: "Pobieranie zakończone (płytka migawka)\nTa kopia zawiera tylko kod z dnia backupu, bez historii Git; nie można cofnąć do starszych commitów.",
-    git_full_done: "Pobieranie zakończone (pełna historia)\nTa kopia zawiera pełną historię Git; możesz wrócić do dowolnego commita.",
     machine_trans_notice: "* Niektóre języki są tłumaczone maszynowo. Poprawki społeczności są mile widziane.",
     freq_daily: "Codziennie",
-    open_console: "Otwórz konsolę",
+    request_recovery: "Zażądaj odzyskania",
+    recovery_note: "Odzyskiwanie jest udzielane wyłącznie na prośbę. Napisz na kernel@linkest.org; po weryfikacji tożsamości i uprawnień administrator bezpośrednio dostarczy żądany plik kopii (jako załącznik e-mail dla mniejszych plików lub przez chmurę dla większych).",
     cannot_title: "Poza kopią · przechowaj sam",
     cannot_intro: "Platforma nie udostępnia tych wartości albo pokazuje je tylko raz przy tworzeniu. Lustro nie może ich zapisać — zachowaj własną bezpieczną kopię.",
     cannot_note: "Jeśli któraś z powyższych rzeczy zginie, lustro odzyskiwania nie odtworzy jej. Obróć lub wystaw ponownie u dostawcy przed wygaśnięciem i przechowaj w menedżerze haseł lub zapieczętowanej sejfie.",
@@ -986,21 +927,16 @@ const i18n = {
     hero_badge: "التعافي من الكوارث · احتياطي ساخن",
     overview_title: "نظرة عامة على النسخ الاحتياطي",
     stat_latest: "آخر نسخة", stat_repos: "المستودعات المنسوخة", stat_frequency: "التكرار", stat_retention: "النسخ المحفوظة",
-    overview_hint: "يتطلب التنزيل تسجيل الدخول عبر Cloudflare Access؛ لا يمكن للزوار غير المسجلين الوصول إلى المستودعات الخاصة.",
+    overview_hint: "تعرض هذه الصفحة العامة فقط ملخص النسخ الاحتياطية وسجل اللقطات؛ ولا تُدرج محتوى المستودعات الخاصة هنا. لاستعادة نسخة، اطلبها بالبريد الإلكتروني.",
     timeline_title: "سجل اللقطات",
     loading: "جارٍ قراءة حالة النسخ الاحتياطية…",
     empty_no_snapshot: "لا توجد لقطات بعد؛ في انتظار التشغيل الأول.",
     status_unavailable: "تعذّرت قراءة حالة النسخ الاحتياطية. حاول لاحقًا.",
     pill_success: "نجح",
-    pick_repo_prompt: "أدخل اسم المستودع للتنزيل (مثال: Origin-Dev):",
-    need_login: "يجب تسجيل الدخول عبر Cloudflare Access أولاً.",
-    download_failed: "فشل التنزيل: ",
-    network_error: "خطأ في الشبكة: ",
-    git_shallow_done: "اكتمل التنزيل (لقطة سطحية)\nتحتوي هذه النسخة على كود يوم النسخ الاحتياطي فقط دون سجل Git؛ لا يمكن التراجع إلى commits أقدم.",
-    git_full_done: "اكتمل التنزيل (السجل الكامل)\nتحتوي هذه النسخة على سجل Git الكامل؛ يمكنك التراجع إلى أي commit.",
     machine_trans_notice: "* بعض اللغات مترجمة آلياً. نرحب بتصحيحات المجتمع.",
     freq_daily: "يوميًا",
-    open_console: "فتح وحدة التحكم",
+    request_recovery: "طلب الاستعادة",
+    recovery_note: "تُمنح الاستعادة عند الطلب فقط. اكتب إلى kernel@linkest.org؛ وبعد التحقق من الهوية والتفويض، سيقدّم المسؤول ملف النسخة الاحتياطية المطلوب مباشرةً (مرفقًا بالبريد للملفات الصغيرة، أو عبر تخزين سحابي للملفات الكبيرة).",
     cannot_title: "غير مشمول بالنسخ · احتفظ به بنفسك",
     cannot_intro: "لا تكشف المنصة عن هذه القيم، أو تُعرض مرة واحدة فقط عند الإنشاء. لا يمكن للمرآة تخزينها — احتفظ بنسخة آمنة خاصة بك.",
     cannot_note: "إذا فُقد أي مما سبق، لا يستطيع مرآة التعافي استعادته. قم بالتدوير أو إعادة الإصدار عبر المزود قبل الانتهاء، وخزّنه في مدير كلمات المرور أو خزنة مختومة.",
@@ -1177,18 +1113,18 @@ function renderTimeline(data) {
         <div class="ver">${h.versionId}</div>
       </div>
       <span class="pill ${ok ? 'ok' : 'warn'}">${ok ? t('pill_success') : h.status}</span>
-      <button class="btn" data-version="${h.versionId}">${t('pick_repo_prompt')}</button>
     `;
-    row.querySelector('button').addEventListener('click', () => pickRepo(h.versionId));
     tl.appendChild(row);
   });
 }
 
+// Read the public summary manifest served from the site root (same origin).
+// No API, no login, no download endpoint: this page is read-only overview.
 async function loadStatus() {
   const tl = document.getElementById('timeline');
   try {
-    const res = await fetch(API_BASE + '/status');
-    if (!res.ok) throw new Error('status ' + res.status);
+    const res = await fetch('/manifest.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('manifest ' + res.status);
     const data = await res.json();
     renderTimeline(data);
   } catch (err) {
@@ -1234,56 +1170,6 @@ function renderTimelineFallback() {
     tl.innerHTML = '<div class="empty">' + t('status_unavailable') + '</div>';
   } else {
     tl.innerHTML = '<div class="empty">' + t('loading') + '</div>';
-  }
-}
-
-// Choose which repository to download (public page does not expose the repo list)
-function pickRepo(versionId) {
-  const repo = window.prompt(t('pick_repo_prompt'));
-  if (!repo || !repo.trim()) return;
-  download(versionId, repo.trim());
-}
-
-async function download(versionId, repo) {
-  try {
-    const res = await fetch(API_BASE + '/download', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ versionId, repo }),
-    });
-    if (res.status === 401) {
-      alert(t('need_login'));
-      return;
-    }
-    if (!res.ok) {
-      const e = await res.json().catch(() => ({}));
-      alert(t('download_failed') + (e.error || res.status));
-      return;
-    }
-    // Trigger browser save of tar.gz
-    const blob = await res.blob();
-    const cd = res.headers.get('Content-Disposition') || '';
-    const m = cd.match(/filename="?([^"]+)"?/);
-    const name = m ? m[1] : `${repo}.tar.gz`;
-    const gitMode = res.headers.get('X-Kernel-Git-Mode') || 'unknown';
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-
-    // State the git mode explicitly: full = full history, roll back to any commit;
-    // shallow = snapshot of the backup day only
-    if (gitMode === 'shallow') {
-      alert(t('git_shallow_done'));
-    } else if (gitMode === 'full') {
-      alert(t('git_full_done'));
-    }
-  } catch (err) {
-    alert(t('network_error') + err.message);
   }
 }
 
