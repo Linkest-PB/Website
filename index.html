@@ -246,13 +246,20 @@ h1 {
 }
 
 .hero-actions {
-  margin-top: 22px;
+  margin-top: 28px;
   display: flex;
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
 }
 .hero-actions .btn { text-decoration: none; }
+
+/* Recovery note sits below the CTA button; give it breathing room so it
+   never touches the button on narrow screens */
+.recovery-note {
+  margin-top: 22px;
+  max-width: 560px;
+}
 
 /* Items the backup cannot capture — must be kept by the operator themselves */
 .cannot-list {
@@ -984,7 +991,10 @@ function t(key) {
 }
 
 function setLanguage(langCode, updateUrl = true) {
-  document.cookie = `linkest_lang=${langCode}; path=/; max-age=31536000`;
+  // Cookie is scoped to the whole linkest.org parent domain (leading dot) so
+  // the preference shared by the main site (linkest.org / www.linkest.org) is
+  // read here on kernel.linkest.org, and vice versa.
+  document.cookie = `linkest_lang=${langCode}; path=/; domain=.linkest.org; max-age=31536000; SameSite=Lax`;
 
   const langConfig = languages.find(l => l.code === langCode) || languages[0];
   const dict = Object.assign({}, i18n['en-US'], i18n[langCode] || {});
