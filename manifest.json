@@ -1,18 +1,23 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T08:43:48Z",
+  "generated_at": "2027-01-01T08:58:56Z",
   "schedule": {
     "frequency": "daily",
     "cron": "0 2 * * *",
     "interval_hours": 24
   },
   "backup": {
-    "latest_at": "2026-12-31T08:43:48Z",
+    "latest_at": "2027-01-01T08:58:56Z",
     "repo_total": 16,
     "status": "success",
     "retention": 3
   },
   "history_tail": [
+    {
+      "versionId": "v20270101T085856Z",
+      "finished_at": "2027-01-01T08:58:56Z",
+      "status": "success"
+    },
     {
       "versionId": "v20261231T084348Z",
       "finished_at": "2026-12-31T08:43:48Z",
@@ -21,11 +26,6 @@
     {
       "versionId": "v20261230T084547Z",
       "finished_at": "2026-12-30T08:45:47Z",
-      "status": "success"
-    },
-    {
-      "versionId": "v20261229T085421Z",
-      "finished_at": "2026-12-29T08:54:21Z",
       "status": "success"
     }
   ]
